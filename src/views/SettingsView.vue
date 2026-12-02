@@ -1,4 +1,5 @@
 <script setup>
+import { familyUrl } from '../family'
 // The version, from package.json (see vite.config.js).
 const version = typeof __APP_VERSION__ === 'string' ? __APP_VERSION__ : 'dev'
 import { computed } from 'vue'
@@ -119,6 +120,12 @@ const sample = 'function hello(name) {\n\treturn `Hello, ${name}!` // 0O1lI|\n}'
       </p>
     </fieldset>
 
+    <p class="hint family" data-testid="family">
+      {{ t('settings.family') }}
+      <a :href="familyUrl('unsent')">Unsent</a> {{ t('settings.familyUnsent') }} ·
+      <a :href="familyUrl('unsaid')">Unsaid</a> {{ t('settings.familyUnsaid') }} ·
+      <a :href="familyUrl('intact')">Intact</a> {{ t('settings.familyIntact') }}
+    </p>
     <p class="hint app-version">
       {{ t('settings.version', { version }) }} ·
       <a href="https://github.com/bowo-prasetyo/plumb/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer">{{ t('settings.whatsNew') }}</a>

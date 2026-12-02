@@ -11,12 +11,19 @@ exactly as it went in, apart from the changes you made.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/plumb-dark.png">
-  <img src="docs/screenshots/plumb-light.png" alt="Plumb with a folder open in the sidebar, a Markdown file beside its preview, and a second file with unsaved changes marked by a brass dot">
+  <img src="docs/screenshots/plumb-light.png" alt="Plumb with a folder open in the sidebar, a Markdown file beside its preview, and a second file with unsaved changes marked by a blue dot">
 </picture>
 
 **Works best in Chrome and Edge.** In Firefox and Safari you get drafts, and
 single files that Save downloads as a copy; Plumb tells you what's missing
 there.
+
+**Part of a family.** Plumb is one of four free apps that run on your device:
+[Unsent](https://bowo-prasetyo.github.io/unsent/) for files,
+[Unsaid](https://bowo-prasetyo.github.io/unsaid/) for what you type, and
+[Intact](https://bowo-prasetyo.github.io/intact/) for Word documents. A file can
+go from one to another in your browser, never through a server
+([how](docs/reference.md#plumbs-family)).
 
 ## Getting started
 

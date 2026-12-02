@@ -162,7 +162,11 @@
     "liveReloadNote": "Saat sebuah berkas berubah di luar Plumb, dokumennya mengambil teks yang baru, kecuali Anda punya perubahan yang belum disimpan ke berkas itu: maka Anda yang memilih. Jika dimatikan: Anda ditanya setiap kali.",
     "editorConfigNote": "Untuk berkas yang dibuka dari folder, berkas <code>.editorconfig</code> menentukan indentasi, spasi di akhir baris, dan baris baru di akhir berkas (<code>indent_style</code>, <code>indent_size</code>, <code>tab_width</code>, <code>trim_trailing_whitespace</code>, <code>insert_final_newline</code>), mendahului pengaturan di atas.",
     "version": "Plumb {{version}}",
-    "whatsNew": "Apa yang baru"
+    "whatsNew": "Apa yang baru",
+    "family": "Keluarga Plumb, gratis dan privat seperti Plumb:",
+    "familyUnsent": "untuk berkas",
+    "familyUnsaid": "untuk yang Anda ketik",
+    "familyIntact": "untuk dokumen Word"
   },
   "history": {
     "kinds": {
@@ -342,7 +346,9 @@
       "redo": "Ulangi",
       "save": "Simpan",
       "download": "Unduh",
-      "split": "Belah editor (berdampingan)"
+      "split": "Belah editor (berdampingan)",
+      "openInUnsaid": "Buka di Unsaid",
+      "openInUnsent": "Buka di Unsent"
     },
     "settings": {
       "prefCloseBrackets": "Tutup otomatis tanda kurung dan kutip",
@@ -687,5 +693,11 @@
   "naming": {
     "untitled": "Tanpa judul",
     "noName": "(tanpa judul)"
+  },
+  "family": {
+    "notTextFor": "“{{name}}” bukan berkas teks, jadi Plumb tidak dapat membukanya. {{app}}, dari keluarga yang sama, dapat membukanya.",
+    "openIn": "Buka di {{app}}",
+    "blocked": "Peramban Anda memblokir tab baru. Izinkan pop-up untuk situs ini, atau buka berkas itu di {{app}} sendiri.",
+    "notArrived": "Berkas tidak dapat dibawa dari aplikasi lain (tabnya mungkin sudah ditutup). Buka berkas itu di sini saja."
   }
 }

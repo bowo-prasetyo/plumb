@@ -15,8 +15,8 @@ export const SWATCHES = [
   ['muted', 'Secondary text'],
   ['accent', 'Links, focus, cursor'],
   ['accent-fill', 'Primary buttons'],
-  ['brass', 'Notice, nothing lost'],
-  ['highlight', 'Brass backgrounds'],
+  ['notice', 'Notice, nothing lost'],
+  ['notice-tint', 'Notice backgrounds'],
   ['danger', 'Real problems'],
   ['success', 'Added'],
 ]

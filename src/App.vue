@@ -16,6 +16,7 @@ import { createDoc, downloadBackup, getDoc, requestPersistence } from './store'
 import { applyUpdate, initPwa, install, pwa } from './pwa'
 import { showToast } from './toast'
 import { openFiles } from './openFiles'
+import { receiveFile } from './family'
 import { droppedHandles } from './fileaccess'
 import { t } from './i18n'
 import { keyLabel } from './keys'
@@ -180,7 +181,20 @@ function onDrop(e) {
 }
 
 const events = { dragenter: onDragEnter, dragleave: onDragLeave, dragover: onDragOver, drop: onDrop, keydown: onKey }
+// A file handed over by another app of the family (Unsaid's or Unsent's "Open in Plumb"), asked for
+// by the token in this tab's address and opened as a draft (family.js).
+async function receiveHandedFile() {
+  await router.isReady()
+  const token = route.query.receive
+  if (typeof token !== 'string' || !/^[\w-]{8,128}$/.test(token)) return
+  router.replace({ name: 'home' }) // a reload doesn't ask again
+  const file = await receiveFile(token)
+  if (file) openFiles([file], router)
+  else showToast(t('family.notArrived'))
+}
+
 onMounted(() => {
+  void receiveHandedFile()
   Object.entries(events).forEach(([k, f]) => window.addEventListener(k, f))
   window.addEventListener('focus', checkOpenDocs)
   document.addEventListener('visibilitychange', onVisible)
@@ -199,8 +213,8 @@ onBeforeUnmount(() => {
       <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
         <defs>
           <linearGradient id="brand-tile" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#1f6fe0" />
-            <stop offset="1" stop-color="#0b3a8c" />
+            <stop offset="0" stop-color="#846404" />
+            <stop offset="1" stop-color="#463100" />
           </linearGradient>
         </defs>
         <rect width="64" height="64" rx="14" fill="url(#brand-tile)" />

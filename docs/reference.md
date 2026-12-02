@@ -282,6 +282,29 @@ These work in Markdown documents (`.md`, `.markdown`, `.mdown`).
 - **Go to a line:** Ctrl+G, or `line:column`, or click the position in the status
   bar.
 
+### Plumb's family
+
+Plumb is one of four free apps that run on your device and share one address,
+`bowo-prasetyo.github.io`: [Unsent](https://bowo-prasetyo.github.io/unsent/)
+for files, [Unsaid](https://bowo-prasetyo.github.io/unsaid/) for what you
+type, and [Intact](https://bowo-prasetyo.github.io/intact/) for Word
+documents. A file goes from one to another in the browser, to a new tab, and is
+never uploaded or stored on the way:
+
+- **Open in Unsaid** (command palette) opens this document in Unsaid's tool
+  for its format: the JSON formatter for `.json`, YAML to JSON for `.yaml`,
+  the CSV viewer for `.csv` and `.tsv`, XML to JSON for `.xml`, and the word
+  counter for anything else.
+- **Open in Unsent** (command palette, for CSV, JSON, XML and YAML files)
+  opens it in Unsent, to convert it to Excel or another format.
+- **Files from the others open here as drafts**: Unsaid's and Unsent's *Open
+  in Plumb*.
+- **A file Plumb can't open** says which app can, with a button: Intact for a
+  Word document; Unsent for a PDF, picture, ZIP archive or Excel workbook.
+
+These work on Plumb's own address. A copy of Plumb hosted anywhere else
+doesn't offer them.
+
 ### Line commands
 
 These are in the command palette:

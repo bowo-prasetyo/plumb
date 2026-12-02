@@ -25,22 +25,22 @@
     <text x="62" y="237" fill="#1b2330" font-size="14" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">--muted</text>
     <text x="62" y="253" fill="#59657a" font-size="12">Secondary text</text>
     <text x="400" y="243" fill="#59657a" font-size="13" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">#59657a</text>
-    <rect x="20" y="264" width="28" height="28" rx="7" fill="#1559c4" stroke="#d3dae6"/>
+    <rect x="20" y="264" width="28" height="28" rx="7" fill="#7e5e00" stroke="#d3dae6"/>
     <text x="62" y="277" fill="#1b2330" font-size="14" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">--accent</text>
     <text x="62" y="293" fill="#59657a" font-size="12">Links, focus, cursor</text>
-    <text x="400" y="283" fill="#59657a" font-size="13" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">#1559c4</text>
-    <rect x="20" y="304" width="28" height="28" rx="7" fill="#1559c4" stroke="#d3dae6"/>
+    <text x="400" y="283" fill="#59657a" font-size="13" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">#7e5e00</text>
+    <rect x="20" y="304" width="28" height="28" rx="7" fill="#745600" stroke="#d3dae6"/>
     <text x="62" y="317" fill="#1b2330" font-size="14" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">--accent-fill</text>
     <text x="62" y="333" fill="#59657a" font-size="12">Primary buttons</text>
-    <text x="400" y="323" fill="#59657a" font-size="13" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">#1559c4</text>
-    <rect x="20" y="344" width="28" height="28" rx="7" fill="#8a5c00" stroke="#d3dae6"/>
-    <text x="62" y="357" fill="#1b2330" font-size="14" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">--brass</text>
+    <text x="400" y="323" fill="#59657a" font-size="13" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">#745600</text>
+    <rect x="20" y="344" width="28" height="28" rx="7" fill="#1559c4" stroke="#d3dae6"/>
+    <text x="62" y="357" fill="#1b2330" font-size="14" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">--notice</text>
     <text x="62" y="373" fill="#59657a" font-size="12">Notice, nothing lost</text>
-    <text x="400" y="363" fill="#59657a" font-size="13" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">#8a5c00</text>
-    <rect x="20" y="384" width="28" height="28" rx="7" fill="#f5c04a" stroke="#d3dae6"/>
-    <text x="62" y="397" fill="#1b2330" font-size="14" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">--highlight</text>
-    <text x="62" y="413" fill="#59657a" font-size="12">Brass backgrounds</text>
-    <text x="400" y="403" fill="#59657a" font-size="13" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">#f5c04a</text>
+    <text x="400" y="363" fill="#59657a" font-size="13" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">#1559c4</text>
+    <rect x="20" y="384" width="28" height="28" rx="7" fill="#6ea8ff" stroke="#d3dae6"/>
+    <text x="62" y="397" fill="#1b2330" font-size="14" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">--notice-tint</text>
+    <text x="62" y="413" fill="#59657a" font-size="12">Notice backgrounds</text>
+    <text x="400" y="403" fill="#59657a" font-size="13" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">#6ea8ff</text>
     <rect x="20" y="424" width="28" height="28" rx="7" fill="#c4262e" stroke="#d3dae6"/>
     <text x="62" y="437" fill="#1b2330" font-size="14" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">--danger</text>
     <text x="62" y="453" fill="#59657a" font-size="12">Real problems</text>
@@ -75,22 +75,22 @@
     <text x="62" y="237" fill="#e3e8f0" font-size="14" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">--muted</text>
     <text x="62" y="253" fill="#909bad" font-size="12">Secondary text</text>
     <text x="400" y="243" fill="#909bad" font-size="13" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">#909bad</text>
-    <rect x="20" y="264" width="28" height="28" rx="7" fill="#6ea8ff" stroke="#2c3542"/>
+    <rect x="20" y="264" width="28" height="28" rx="7" fill="#ebc160" stroke="#2c3542"/>
     <text x="62" y="277" fill="#e3e8f0" font-size="14" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">--accent</text>
     <text x="62" y="293" fill="#909bad" font-size="12">Links, focus, cursor</text>
-    <text x="400" y="283" fill="#909bad" font-size="13" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">#6ea8ff</text>
-    <rect x="20" y="304" width="28" height="28" rx="7" fill="#1f6fe0" stroke="#2c3542"/>
+    <text x="400" y="283" fill="#909bad" font-size="13" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">#ebc160</text>
+    <rect x="20" y="304" width="28" height="28" rx="7" fill="#745600" stroke="#2c3542"/>
     <text x="62" y="317" fill="#e3e8f0" font-size="14" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">--accent-fill</text>
     <text x="62" y="333" fill="#909bad" font-size="12">Primary buttons</text>
-    <text x="400" y="323" fill="#909bad" font-size="13" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">#1f6fe0</text>
-    <rect x="20" y="344" width="28" height="28" rx="7" fill="#f2c25a" stroke="#2c3542"/>
-    <text x="62" y="357" fill="#e3e8f0" font-size="14" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">--brass</text>
+    <text x="400" y="323" fill="#909bad" font-size="13" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">#745600</text>
+    <rect x="20" y="344" width="28" height="28" rx="7" fill="#6ea8ff" stroke="#2c3542"/>
+    <text x="62" y="357" fill="#e3e8f0" font-size="14" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">--notice</text>
     <text x="62" y="373" fill="#909bad" font-size="12">Notice, nothing lost</text>
-    <text x="400" y="363" fill="#909bad" font-size="13" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">#f2c25a</text>
-    <rect x="20" y="384" width="28" height="28" rx="7" fill="#d9a530" stroke="#2c3542"/>
-    <text x="62" y="397" fill="#e3e8f0" font-size="14" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">--highlight</text>
-    <text x="62" y="413" fill="#909bad" font-size="12">Brass backgrounds</text>
-    <text x="400" y="403" fill="#909bad" font-size="13" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">#d9a530</text>
+    <text x="400" y="363" fill="#909bad" font-size="13" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">#6ea8ff</text>
+    <rect x="20" y="384" width="28" height="28" rx="7" fill="#1f6fe0" stroke="#2c3542"/>
+    <text x="62" y="397" fill="#e3e8f0" font-size="14" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">--notice-tint</text>
+    <text x="62" y="413" fill="#909bad" font-size="12">Notice backgrounds</text>
+    <text x="400" y="403" fill="#909bad" font-size="13" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">#1f6fe0</text>
     <rect x="20" y="424" width="28" height="28" rx="7" fill="#ff6b62" stroke="#2c3542"/>
     <text x="62" y="437" fill="#e3e8f0" font-size="14" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">--danger</text>
     <text x="62" y="453" fill="#909bad" font-size="12">Real problems</text>

@@ -167,7 +167,11 @@
     "liveReloadNote": "When a file changes outside Plumb, its document takes the new text, unless you have changes not saved to it: then you choose. Off: you're asked each time.",
     "editorConfigNote": "For files opened from a folder, <code>.editorconfig</code> files decide indentation, trailing whitespace and the final newline (<code>indent_style</code>, <code>indent_size</code>, <code>tab_width</code>, <code>trim_trailing_whitespace</code>, <code>insert_final_newline</code>), ahead of the settings above.",
     "version": "Plumb {{version}}",
-    "whatsNew": "What’s new"
+    "whatsNew": "What’s new",
+    "family": "Plumb’s family, free and private like it:",
+    "familyUnsent": "for files",
+    "familyUnsaid": "for what you type",
+    "familyIntact": "for Word documents"
   },
   "history": {
     "kinds": {
@@ -350,7 +354,9 @@
       "redo": "Redo",
       "save": "Save",
       "download": "Download",
-      "split": "Split the editor (side by side)"
+      "split": "Split the editor (side by side)",
+      "openInUnsaid": "Open in Unsaid",
+      "openInUnsent": "Open in Unsent"
     },
     "settings": {
       "prefCloseBrackets": "Auto-close brackets and quotes",
@@ -730,5 +736,11 @@
   "naming": {
     "untitled": "Untitled",
     "noName": "(untitled)"
+  },
+  "family": {
+    "notTextFor": "“{{name}}” isn’t a text file, so Plumb can’t open it. {{app}}, from the same family, can.",
+    "openIn": "Open in {{app}}",
+    "blocked": "Your browser blocked the new tab. Allow pop-ups for this site, or open the file in {{app}} yourself.",
+    "notArrived": "The file couldn’t be brought over from the other app (its tab may have been closed). Open it here instead."
   }
 }
