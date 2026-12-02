@@ -6,8 +6,8 @@
   </style>
   <defs>
     <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#1f6fe0"/>
-      <stop offset="1" stop-color="#0b3a8c"/>
+      <stop offset="0" stop-color="#846404"/>
+      <stop offset="1" stop-color="#463100"/>
     </linearGradient>
   </defs>
   <svg x="0" y="45" width="200" height="200" viewBox="0 0 512 512">

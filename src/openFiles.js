@@ -2,6 +2,7 @@ import { importFile, BinaryFileError, requestPersistence } from './store'
 import { openSingleFile } from './recent'
 import { showToast } from './toast'
 import { t } from './i18n'
+import { appFor, appName, canHandOff, handOff } from './family'
 
 // Text-ish files the picker offers (anything can still be dropped; binary
 // files are detected and refused).
@@ -25,14 +26,23 @@ export async function openFiles(entries, router) {
       const doc = handle?.kind === 'file' ? await openSingleFile(file, handle) : await importFile(file)
       opened.push(doc)
     } catch (e) {
-      if (e instanceof BinaryFileError) refused.push(file.name)
+      if (e instanceof BinaryFileError) refused.push(file)
       else throw e
     }
   }
-  if (refused.length) {
+  // A file Plumb can't open, but another app of the family can (a Word document for Intact; a PDF,
+  // picture or archive for Unsent): say so, with a button that hands it over (family.js).
+  const only = refused.length === 1 ? refused[0] : null
+  const app = only && canHandOff() ? appFor(only.name) : null
+  if (app) {
+    showToast(t('family.notTextFor', { name: only.name, app: appName(app) }), {
+      action: { label: t('family.openIn', { app: appName(app) }), run: () => handOffOrSay(app, only) },
+      timeout: 15000,
+    })
+  } else if (refused.length) {
     showToast(
       refused.length === 1
-        ? t('open.notTextOne', { name: refused[0] })
+        ? t('open.notTextOne', { name: refused[0].name })
         : t('open.notText', { count: refused.length }),
     )
   } else if (opened.length > 1) {
@@ -43,4 +53,10 @@ export async function openFiles(entries, router) {
     router.push({ name: 'edit', params: { id: opened.at(-1).id } })
   }
   return opened
+}
+
+// Hands `file` to another app of the family in a new tab, or says why it couldn't.
+export function handOffOrSay(app, file, page = '') {
+  const result = handOff(app, file, page)
+  if (result === 'blocked') showToast(t('family.blocked', { app: appName(app) }))
 }

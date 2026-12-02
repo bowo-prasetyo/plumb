@@ -323,8 +323,8 @@ export const theme = EditorView.theme({
   '.cm-completionDetail': { color: 'var(--muted)', fontStyle: 'normal', marginLeft: '0.6em' },
   '.cm-completionMatchedText': { textDecoration: 'none', fontWeight: 'bold' },
   '.cm-findMatch': {
-    backgroundColor: 'color-mix(in srgb, var(--highlight) 40%, transparent)',
-    outline: '1px solid color-mix(in srgb, var(--brass) 70%, transparent)',
+    backgroundColor: 'color-mix(in srgb, var(--notice-tint) 40%, transparent)',
+    outline: '1px solid color-mix(in srgb, var(--notice) 70%, transparent)',
     borderRadius: '2px',
   },
 })

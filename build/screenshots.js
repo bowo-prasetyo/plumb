@@ -1,6 +1,6 @@
 // Takes the README's screenshots, docs/screenshots/plumb-{light,dark}.png, from
 // the production build: a folder open in the sidebar, a Markdown file with its
-// preview, and a second file with changes not yet saved (the brass dot).
+// preview, and a second file with changes not yet saved (the blue notice dot).
 // Run `npm run screenshots` after a visible change to the interface.
 //
 // The folder is made on the same stand-in disk the end-to-end tests use (see
@@ -56,7 +56,7 @@ async function shoot(baseURL, scheme, out) {
   const tree = page.getByRole('tree', { name: 'Files' })
   const row = (name) => tree.getByRole('treeitem').filter({ has: page.locator('.tree-name').getByText(name, { exact: true }) }).first()
 
-  // A code file with an unsaved edit: its tab and row get the brass dot.
+  // A code file with an unsaved edit: its tab and row get the blue notice dot.
   await row('scripts').click()
   await row('water.js').click()
   const editor = page.locator('.cm-content').first()

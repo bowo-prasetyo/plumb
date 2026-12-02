@@ -1,4 +1,6 @@
 <script setup>
+import { canHandOff, forUnsent, unsaidPageFor } from '../family'
+import { handOffOrSay } from '../openFiles'
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue'
 import {
   state,
@@ -590,6 +592,9 @@ async function saveNamedVersion() {
 const G = 'editor'
 const E = 'editing'
 let unregister = () => {}
+// This document's text as a file, for another app of the family.
+const docAsFile = () => new File([doc.value?.content ?? ''], doc.value?.name || 'Untitled.txt', { type: 'text/plain' })
+
 const editorCommands = [
   { id: 'find', get title() { return t('commands.titles.find') }, group: G, shortcut: 'find', run: () => openFind(false) },
   { id: 'replace', get title() { return t('commands.titles.replace') }, group: G, shortcut: 'replace', run: () => openFind(true) },
@@ -597,6 +602,9 @@ const editorCommands = [
   { id: 'save', get title() { return t(inPlace ? 'commands.titles.save' : 'commands.titles.download') }, group: G, shortcut: 'save', run: () => save(false) },
   { id: 'saveAs', get title() { return t('commands.titles.saveAs') }, group: G, shortcut: 'saveAs', run: () => save(true), when: () => inPlace },
   { id: 'print', get title() { return t('commands.titles.print') }, group: G, run: () => print() },
+  // The family (family.js): this document's text, as a file, in Unsaid's matching tool or in Unsent.
+  { id: 'openInUnsaid', get title() { return t('commands.titles.openInUnsaid') }, group: G, when: () => canHandOff(), run: () => handOffOrSay('unsaid', docAsFile(), unsaidPageFor(doc.value.name)) },
+  { id: 'openInUnsent', get title() { return t('commands.titles.openInUnsent') }, group: G, when: () => canHandOff() && forUnsent(doc.value?.name ?? ''), run: () => handOffOrSay('unsent', docAsFile()) },
   { id: 'rename', get title() { return t('commands.titles.rename') }, group: G, run: () => nameInput.value?.select() },
   { id: 'saveToFolder', get title() { return t('commands.titles.saveToFolder') }, group: G, when: () => folderTargets.value.length > 0, run: openSaveToFolder },
   { id: 'pin', get title() { return t('commands.titles.pin') }, group: G, when: () => isDraft.value && !doc.value.pinned, run: () => togglePin(props.id) },

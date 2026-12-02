@@ -77,15 +77,15 @@ const PAIRS = [
   ['primary buttons', '#ffffff', 'var(--accent-fill)'],
   ['pressed toggles', 'var(--accent-text)', 'color-mix(in srgb, var(--accent) 15%, var(--panel))'],
   ['current item', 'var(--accent-text)', 'color-mix(in srgb, var(--accent) 16%, transparent)'],
-  ['unsaved marks', 'var(--brass)', 'var(--bg)'],
-  ['unsaved marks on panels', 'var(--brass)', 'var(--panel)'],
+  ['unsaved marks', 'var(--notice)', 'var(--bg)'],
+  ['unsaved marks on panels', 'var(--notice)', 'var(--panel)'],
   ['danger', 'var(--danger)', 'var(--bg)'],
   ['danger on panels', 'var(--danger)', 'var(--panel)'],
   ['added in History', 'var(--success)', 'var(--bg)'],
   ['error banner', 'var(--fg)', 'color-mix(in srgb, var(--danger) 12%, var(--bg))'],
   ['info banner', 'var(--fg)', 'color-mix(in srgb, var(--accent) 10%, var(--bg))'],
-  ['notice banner', 'var(--fg)', 'color-mix(in srgb, var(--highlight) 16%, var(--bg))'],
-  ['find matches', 'var(--fg)', 'color-mix(in srgb, var(--highlight) 40%, transparent)'],
+  ['notice banner', 'var(--fg)', 'color-mix(in srgb, var(--notice-tint) 16%, var(--bg))'],
+  ['find matches', 'var(--fg)', 'color-mix(in srgb, var(--notice-tint) 40%, transparent)'],
   ['selected text', 'var(--fg)', 'color-mix(in srgb, var(--accent) 28%, transparent)'],
   ['the cursor (a graphic: 3:1)', 'var(--accent)', 'var(--bg)', 3],
   ['focus outlines (a graphic: 3:1)', 'var(--accent)', 'var(--panel)', 3],
@@ -160,4 +160,38 @@ test('the images the README and the brand note show exist', () => {
   ].map((p) => p.replace(/^docs\/\.\.\//, ''))
   assert.ok(linked.includes('docs/screenshots/plumb-light.png') && linked.includes('docs/screenshots/plumb-dark.png'))
   for (const path of linked) assert.ok(readFileSync(new URL('../' + path, import.meta.url)).length > 0, path)
+})
+
+// --- The family's colours -------------------------------------------------------
+// Plumb's brass tells it apart from its family (docs/brand.md, Colour): Unsent's indigo,
+// Unsaid's plum, Intact's teal and the coral seal on the siblings' marks. Each app's ink
+// stays at least 45° of OKLCH hue from the others, so the tiles are never confused.
+const oklchHue = (h) => {
+  const [r, g, b] = hex(h).map((c) => {
+    c /= 255
+    return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4
+  })
+  const [l, m, s] = [
+    0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b,
+    0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b,
+    0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b,
+  ].map(Math.cbrt)
+  const A = 1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s
+  const B = 0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s
+  return ((Math.atan2(B, A) * 180) / Math.PI + 360) % 360
+}
+const hueGap = (a, b) => {
+  const d = Math.abs(oklchHue(a) - oklchHue(b))
+  return Math.min(d, 360 - d)
+}
+
+test("Plumb's brass stays at least 45° of hue from the family's other colours", () => {
+  const family = { 'Unsent indigo': '#3542b5', 'Unsaid plum': '#802d7c', 'Intact teal': '#0e6467', 'the seal': '#e0522b' }
+  const tile = [...read('public/icon.svg').matchAll(/stop-color="(#[0-9a-f]{6})"/gi)].map((m) => m[1])
+  assert.equal(tile.length, 2, 'the tile gradient in public/icon.svg')
+  for (const [what, ink] of [['light accent', light.accent], ['dark accent', themes.dark.accent], ...tile.map((t, i) => [`tile ${i}`, t])]) {
+    for (const [name, other] of Object.entries(family)) {
+      assert.ok(hueGap(ink, other) >= 45, `${what} ${ink} is ${hueGap(ink, other).toFixed(0)}° from ${name} ${other}`)
+    }
+  }
 })

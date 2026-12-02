@@ -4,6 +4,28 @@ What changed in each version of Plumb, newest first. Versions follow
 [semantic versioning](https://semver.org/); while Plumb is below 1.0, a new
 minor version (0.x) can change how things work.
 
+## [Unreleased]
+
+**Plumb joins its family.** Plumb is one of four free apps that run on your
+device and share the address `bowo-prasetyo.github.io`: Unsent for files,
+Unsaid for what you type, Intact for Word documents, and Plumb for text files.
+
+- **Brass is Plumb's colour.** The tile, links, focus, the current item and
+  primary buttons are brass; the blue Plumb used before sat too close to
+  Unsent's indigo. "Notice this, nothing is lost" (the ● for unsaved changes,
+  find matches, a file changed on disk) is now a calm blue, so the two
+  meanings stay apart. New icons, logo and screenshots; a test keeps brass
+  45° of hue from the family's other colours.
+- **Files from the family open here.** Unsaid's and Unsent's *Open in Plumb*
+  hand a file over in the browser, to a new tab, and it opens as a draft:
+  nothing is uploaded or stored on the way.
+- **Open in Unsaid** and **Open in Unsent** (command palette) hand the
+  document over the same way: to Unsaid's tool for its format (the JSON
+  formatter for `.json`), or to Unsent for a CSV, JSON, XML or YAML file.
+- **A file Plumb can't open** says which app can: a Word document is offered
+  to Intact, a PDF, picture, archive or workbook to Unsent.
+- **Settings** names the family.
+
 ## [0.2.0] – 2026-11-14
 
 **Plumb's first release.** The editor became **Plumb**, with a written
