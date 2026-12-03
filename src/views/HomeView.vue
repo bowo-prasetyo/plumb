@@ -215,6 +215,7 @@ const daysLeft = (d) =>
     </div>
 
     <p v-if="!canFolders" id="folder-note" class="hint platform-note">{{ folderNote() }}</p>
+    <p class="hint shared-site-note" data-testid="shared-site-note">{{ t('home.sharedSite') }}</p>
     <div v-if="showDownloadsNote" class="banner info platform-banner" role="status">
       <span>{{ downloadsNote() }}</span>
       <span class="banner-actions">

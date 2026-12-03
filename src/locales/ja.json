@@ -437,7 +437,8 @@
     "trashNote_other": "ゴミ箱のドキュメントは {{count}} 日後に完全に削除されます。",
     "deletedAt": "{{when}} に削除",
     "daysLeft_other": "残り {{count}} 日",
-    "deleteForever": "完全に削除"
+    "deleteForever": "完全に削除",
+    "sharedSite": "bowo-prasetyo.github.io では、Plumb は Unsent、Unsaid、Intact と同じウェブアドレスを使っています。そのため、ブラウザーでこのサイトのデータを消去すると、ここにある下書き、未保存の編集、履歴も消えます。「すべて書き出す」でコピーを保存できます。"
   },
   "search": {
     "scopes": {

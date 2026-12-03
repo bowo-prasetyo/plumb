@@ -303,7 +303,15 @@ never uploaded or stored on the way:
   Word document; Unsent for a PDF, picture, ZIP archive or Excel workbook.
 
 These work on Plumb's own address. A copy of Plumb hosted anywhere else
-doesn't offer them.
+doesn't offer them. Because the four apps share that address, clearing its
+site data in the browser removes what all four keep there, Plumb's drafts,
+unsaved edits and history included: *Export all* keeps a copy, as the start
+page says.
+
+`src/family-pages.json` lists the family pages Plumb links or hands files to,
+and `build/check-family-links.mjs` (the same script in all four apps' CI)
+checks them on the live sites and fails a pull request that removes a page
+another app lists for Plumb.
 
 ### Line commands
 

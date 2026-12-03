@@ -437,7 +437,8 @@
     "trashNote_other": "Dokumen di Tempat Sampah dihapus selamanya setelah {{count}} hari.",
     "deletedAt": "Dihapus {{when}}",
     "daysLeft_other": "tersisa {{count}} hari",
-    "deleteForever": "Hapus selamanya"
+    "deleteForever": "Hapus selamanya",
+    "sharedSite": "Di bowo-prasetyo.github.io, Plumb berbagi alamat web dengan Unsent, Unsaid, dan Intact, jadi menghapus data situs itu di peramban Anda akan menghapus draf, suntingan yang belum disimpan, dan riwayat Anda di sini. Ekspor semua menyimpan salinannya."
   },
   "search": {
     "scopes": {
