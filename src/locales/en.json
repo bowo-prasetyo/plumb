@@ -454,7 +454,8 @@
     "deletedAt": "Deleted {{when}}",
     "daysLeft_one": "{{count}} day left",
     "daysLeft_other": "{{count}} days left",
-    "deleteForever": "Delete forever"
+    "deleteForever": "Delete forever",
+    "sharedSite": "On bowo-prasetyo.github.io, Plumb shares its web address with Unsent, Unsaid and Intact, so clearing that site’s data in your browser removes your drafts, unsaved edits and history here. Export all keeps a copy."
   },
   "search": {
     "scopes": {
