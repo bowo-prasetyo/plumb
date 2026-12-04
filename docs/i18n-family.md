@@ -47,8 +47,8 @@ The apps' own earlier settings (Plumb's `editor.prefs.v1` → `language`,
 Intact's `intact.lang`) are copied to `family.language` once, the first time
 an app opens and finds the family key empty.
 
-The code that does this is `src/familyLanguage.js` (`.ts` in Unsaid and
-Unsent). Each app keeps a copy: the four copies follow the same rules and are
+The code that does this is `src/familyLanguage.js` in Plumb and Intact, and
+`src/i18n/familyLanguage.ts` in Unsaid and Unsent. Each app keeps a copy: the four copies follow the same rules and are
 tested the same way, so change them together.
 
 ## 3. What follows the language
@@ -60,7 +60,7 @@ tested the same way, so change them together.
   interface language: the browser's own locale when it is the same language
   (British English keeps British dates; `ja-JP` stays `ja-JP`), else the
   interface language's. Every `Intl` formatter, collator and segmenter comes
-  from the app's `src/locale.js` (`.ts`); nothing calls `toLocaleString()`
+  from the app's `src/locale.js` (`src/i18n/locale.ts`); nothing calls `toLocaleString()`
   bare, or with a hard-coded locale, for text shown to people.
 - **Not localised:** what is data rather than interface. Files written, CSV and
   JSON numbers, ISO dates, a tool's output that is meant to be copied or parsed,
