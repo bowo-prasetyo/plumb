@@ -109,8 +109,8 @@ Japanese names, so people find what they know from Word), the glossary says so.
 
 ## 6. Checks every app has
 
-1. **The catalog test** (a unit test): every message the code asks for is in
-   the English catalog; every message in it is used; every translation's keys
+1. **The catalogue test** (a unit test): every message the code asks for is in
+   the English catalogue; every message in it is used; every translation's keys
    are English keys with the same placeholders, and the plural forms its
    language uses; markup is only the tags above.
 2. **The pseudo-language test** (end-to-end): with `?lang=en-XA` every message
