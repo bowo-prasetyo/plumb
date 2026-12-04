@@ -25,6 +25,12 @@ Unsaid for what you type, Intact for Word documents, and Plumb for text files.
 - **A file Plumb can't open** says which app can: a Word document is offered
   to Intact, a PDF, picture, archive or workbook to Unsent.
 - **Settings** names the family.
+- **One language for the family.** The language chosen in Settings is the
+  family's: Intact, Unsaid and Unsent follow it, as Plumb follows theirs, in
+  tabs already open too. A link with `?lang=ja` opens a page in that language
+  without changing the choice. The language chosen before is kept. The rules
+  the four apps share, and their shared words, are in `docs/i18n-family.md`
+  and `docs/i18n-glossary.md`.
 
 ## [0.2.0] – 2026-11-14
 
