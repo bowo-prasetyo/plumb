@@ -451,7 +451,10 @@ applied at once.
 
 - **Language:** the browser's, or one you choose: English, Indonesian
   (Bahasa Indonesia) or Japanese (日本語) so far. Numbers and dates follow it.
-  [Translations are welcome](translating.md).
+  The choice is shared with Plumb's family (Intact, Unsaid and Unsent): choose
+  Japanese in one and all four are in Japanese, in tabs already open too. A
+  link can ask for a language with `?lang=ja` in its address, for that page
+  only. [Translations are welcome](translating.md).
 - **Theme:** same as the system, light or dark.
 - **Font:** the system's monospace font, a common coding font (JetBrains Mono,
   Fira Code, Cascadia Code, SF Mono, Consolas…), or any installed font by name,

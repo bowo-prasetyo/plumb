@@ -5,6 +5,12 @@ A translation is a copy of that file in another language, next to it. Once
 it's there, Plumb offers the language in Settings and picks it for people
 whose browser asks for it.
 
+Plumb follows the rules its family (Intact, Unsaid and Unsent) shares for
+languages: how one is chosen, the message format and the checks
+([i18n-family.md](i18n-family.md)), and the words the four apps use for the
+same things ([i18n-glossary.md](i18n-glossary.md)). Check the glossary before
+naming something, and add a word other apps will show too.
+
 ## Languages
 
 | Language | File | State |

@@ -200,6 +200,17 @@ command palette and headings, Settings and Search) shows no text outside
 ⟦…⟧ except names, keys and the user's own text; and Settings switches the
 language at once.
 
+The family's language rules (`test/familyLanguage.test.js`,
+`e2e/i18n.spec.js`; see `docs/i18n-family.md`): the address's `?lang=` comes
+first, for that page only and never saved, and is ignored when Plumb hasn't
+the language; then the family's choice under `family.language`, then the
+browser's languages (the same language in another region, or under its old
+code `in`), then English; a choice Plumb has no translation for shows English;
+choosing in Settings writes the family's key; Plumb's own earlier setting is
+adopted once and never over the family's choice; blocked storage leaves the
+browser to decide; and a choice made in another tab, by any of the four apps,
+applies at once.
+
 Text in any language (`test/stats.test.js`, `test/naming.test.js`,
 `test/fuzzy.test.js`, `test/locale.test.js`): words are counted in scripts
 written without spaces (Japanese, Thai); names are never cut through an emoji

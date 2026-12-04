@@ -137,8 +137,9 @@ const messages = flatten(en)
 const PLURAL = /_(zero|one|two|few|many|other)$/
 const baseKey = (key) => key.replace(PLURAL, '')
 
-// Storage keys that look like messages (they predate the name Plumb).
-const STORAGE = new Set(['editor.doc.', 'editor.documents.v1', 'editor.prefs.v1', 'editor.docs', 'editor.rescue.'])
+// Storage keys that look like messages (they predate the name Plumb), and the
+// family's language key (src/familyLanguage.js).
+const STORAGE = new Set(['editor.doc.', 'editor.documents.v1', 'editor.prefs.v1', 'editor.docs', 'editor.rescue.', 'family.language'])
 // Keys built at run time, as `${prefix}${something}`.
 const DYNAMIC = ['shortcuts.labels.', 'commands.settings.', 'codemirror.', 'tree.newFilePrompt', 'tree.newFolderPrompt', 'app.keptUntilSave', 'app.allSaved']
 

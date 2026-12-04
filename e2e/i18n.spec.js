@@ -7,6 +7,8 @@ import { readFileSync } from 'node:fs'
 import { editor, mod, pick, useFakeDisk, writeFile } from './helpers.js'
 
 const PREFS = 'editor.prefs.v1'
+// The family's language, shared with Intact, Unsaid and Unsent (docs/i18n-family.md).
+const FAMILY_LANGUAGE = 'family.language'
 
 // Words that are rightly the same in every language: the brand, keys,
 // encodings and line endings, and the names of fonts and languages.
@@ -57,10 +59,7 @@ async function untranslated(page) {
 // Choose the pseudo-language (from here on, before the app loads, so the page
 // being left can't write its preferences back over it) and reload.
 async function usePseudo(page) {
-  await page.addInitScript((key) => {
-    const prefs = JSON.parse(localStorage.getItem(key) ?? '{}')
-    localStorage.setItem(key, JSON.stringify({ ...prefs, language: 'en-XA' }))
-  }, PREFS)
+  await page.addInitScript((key) => localStorage.setItem(key, 'en-XA'), FAMILY_LANGUAGE)
   await page.reload()
   await expect(page.locator('html')).toHaveAttribute('lang', 'en-XA')
 }
@@ -166,6 +165,52 @@ test('the language can be changed in Settings, and applies at once', async ({ pa
   await page.locator('select').first().selectOption('en')
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Settings')
   await expect(page.locator('html')).toHaveAttribute('lang', 'en')
+})
+
+// --- The family's rules (docs/i18n-family.md) ---------------------------------
+
+test('the language chosen in Settings is the family’s: saved under its key, for the other apps too', async ({ page }) => {
+  await page.goto('./#/settings')
+  await page.getByRole('combobox', { name: 'Language' }).selectOption('ja')
+  await expect(page.locator('html')).toHaveAttribute('lang', 'ja')
+  expect(await page.evaluate((key) => localStorage.getItem(key), FAMILY_LANGUAGE)).toBe('ja')
+  await page.getByRole('combobox', { name: '言語' }).selectOption('')
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en')
+  expect(await page.evaluate((key) => localStorage.getItem(key), FAMILY_LANGUAGE)).toBe('')
+})
+
+test('a language another family app chose applies here, on opening and in a tab already open', async ({ page, context }) => {
+  await page.addInitScript((key) => localStorage.getItem(key) ?? localStorage.setItem(key, 'id'), FAMILY_LANGUAGE)
+  await page.goto('./')
+  await expect(page.locator('html')).toHaveAttribute('lang', 'id')
+  await expect(page.getByRole('heading', { name: 'Selamat datang di Plumb' })).toBeVisible()
+  // Another app, in another tab on the same origin, chooses Japanese (any page of the origin
+  // stands in for it: what counts is the shared key).
+  const other = await context.newPage()
+  await other.goto('./')
+  await other.evaluate((key) => localStorage.setItem(key, 'ja'), FAMILY_LANGUAGE)
+  await expect(page.locator('html')).toHaveAttribute('lang', 'ja')
+  await expect(page.getByRole('heading', { name: 'Plumb へようこそ' })).toBeVisible()
+})
+
+test('?lang= in the address is for that page only, and never saved', async ({ page }) => {
+  await page.goto('./?lang=ja#/settings')
+  await expect(page.locator('html')).toHaveAttribute('lang', 'ja')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('設定')
+  expect(await page.evaluate((key) => localStorage.getItem(key), FAMILY_LANGUAGE)).toBeNull()
+  await page.goto('./?lang=xx#/settings')
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en', { timeout: 10_000 })
+})
+
+test('the language Plumb saved before the family had one becomes the family’s, once', async ({ page }) => {
+  await page.addInitScript((key) => {
+    if (sessionStorage.getItem('seeded')) return
+    sessionStorage.setItem('seeded', '1')
+    localStorage.setItem(key, JSON.stringify({ language: 'id' }))
+  }, PREFS)
+  await page.goto('./')
+  await expect(page.locator('html')).toHaveAttribute('lang', 'id')
+  expect(await page.evaluate((key) => localStorage.getItem(key), FAMILY_LANGUAGE)).toBe('id')
 })
 
 // --- The translations that ship ------------------------------------------------

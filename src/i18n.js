@@ -20,9 +20,11 @@
 import { ref } from 'vue'
 import en from './locales/en.json' with { type: 'json' }
 import { formatNumber, setLocale } from './locale.js'
+import { LANGUAGE_NAMES, PSEUDO, SOURCE, bestLanguage as familyBest, resolveLanguage } from './familyLanguage.js'
 
-export const SOURCE = 'en'
-export const PSEUDO = 'en-XA'
+// The language is chosen by the family's rules (docs/i18n-family.md), shared with Intact,
+// Unsaid and Unsent: the page's ?lang=, else the family's choice, else the browser's.
+export { PSEUDO, SOURCE }
 
 const catalogs = { [SOURCE]: en }
 const loaders = {} // language -> () => Promise<messages>
@@ -139,15 +141,7 @@ const base = (tag) => tag.split('-')[0].toLowerCase()
 
 // The best language Plumb has for these preferences (e.g. navigator.languages):
 // an exact match, else the same language ("pt-BR" for "pt"), else English.
-export function bestLanguage(preferred = [], available = languages()) {
-  for (const want of preferred) {
-    const exact = available.find((l) => l.toLowerCase() === String(want).toLowerCase())
-    if (exact) return exact
-    const same = available.find((l) => base(l) === base(String(want)))
-    if (same) return same
-  }
-  return SOURCE
-}
+export const bestLanguage = (preferred = [], available = languages()) => familyBest(preferred, available)
 
 // Pseudo-translation: accented look-alikes, a third longer, in brackets, with
 // {{placeholders}} and <tags> left as they are.
@@ -175,11 +169,12 @@ async function load(lang) {
   return catalogs[lang] ?? en
 }
 
-// Use `choice` ('' means the browser's languages) for the interface, and the
-// matching locale for numbers and dates: the browser's own when it's the same
-// language (so British English keeps British dates), else the language's.
-export async function useLanguage(choice = '', browser = globalThis.navigator?.languages ?? []) {
-  let lang = choice === PSEUDO ? PSEUDO : bestLanguage(choice ? [choice] : browser)
+// Use `choice` ('' means the browser's languages) for the interface, unless
+// the page's address asks for another (?lang=ja), and the matching locale for
+// numbers and dates: the browser's own when it's the same language (so British
+// English keeps British dates), else the language's.
+export async function useLanguage(choice = '', browser = globalThis.navigator?.languages ?? [], search) {
+  let lang = resolveLanguage(choice, languages(), { browser, search })
   if ((await load(lang)) === en) lang = SOURCE
   current.value = lang
   const runtime = new Intl.DateTimeFormat().resolvedOptions().locale
@@ -190,11 +185,9 @@ export async function useLanguage(choice = '', browser = globalThis.navigator?.l
 }
 
 // A language's name in that language ("Deutsch"), for the language picker.
-// Where Intl's name isn't the one people use for their language.
-const ENDONYMS = { id: 'Bahasa Indonesia' }
+// The family's languages have the names its menus agree on (LANGUAGE_NAMES).
 export function languageName(lang) {
-  if (lang === PSEUDO) return 'Pseudo (testing)'
-  if (ENDONYMS[lang]) return ENDONYMS[lang]
+  if (LANGUAGE_NAMES[lang]) return LANGUAGE_NAMES[lang]
   try {
     const name = new Intl.DisplayNames([lang], { type: 'language' }).of(lang)
     return name ? name[0].toLocaleUpperCase(lang) + name.slice(1) : lang
