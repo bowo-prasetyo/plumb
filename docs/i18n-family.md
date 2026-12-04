@@ -78,7 +78,10 @@ tested the same way, so change them together.
   `files_other`, picked by `Intl.PluralRules` when the parameters include
   `count`. Indonesian and Japanese use only `_other`; English needs `_one` and
   `_other`. A `_zero` form may be added where "no files" reads better than
-  "0 files".
+  "0 files". Intact, with its natural keys, writes a plural as two
+  messages chosen in code (`n === 1 ? '1 page' : '{{n}} pages'`), which is
+  enough for English, Indonesian and Japanese; it moves to suffixed keys
+  before a language with more forms is added.
 - **Markup** is limited to `<strong>`, `<em>`, `<kbd>` and `<code>`, never
   nested, and rendered as elements, never as HTML.
 - **Keys:** Plumb, Unsaid and Unsent use nested keys that say what a message is
