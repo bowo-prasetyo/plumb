@@ -12,6 +12,10 @@ minor version (0.x) can change how things work.
   a brass plumb bob. New app icons, a favicon (SVG, with a `.ico` for older
   browsers), the mark in the header, and a logo with a wordmark in the README.
   Regenerate the bitmaps with `npm run icons`.
+- **A social preview image** (`docs/social-preview.png`, 1280 × 640), the card
+  shown when someone shares a link to the repository: the wordmark, what Plumb
+  is, and an editor page whose cursor hangs as a plumb line. `npm run icons`
+  draws it from `docs/social-preview.svg`.
 - **A welcome on the first visit.** Until there's anything to list, the start
   page explains files (on your disk; Save writes them back) and drafts (in
   this browser), instead of one line and a storage warning.
