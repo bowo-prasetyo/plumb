@@ -1,4 +1,5 @@
 import { reactive, watch } from 'vue'
+import { adoptLanguage, onLanguageChanged, saveLanguage, savedLanguage } from './familyLanguage.js'
 
 // App-wide preferences (per browser), separate from documents.
 // Predates the name Plumb; renaming it would reset everyone's preferences.
@@ -40,6 +41,9 @@ const defaults = {
   wrapProse: true,
   wrapCode: false,
   split: null, // the document shown in the right-hand pane, if split
+  // The interface language ('' = the browser's; see i18n.js). Shared with the family's other
+  // apps under "family.language" (docs/i18n-family.md): that key is what counts, this a copy.
+  language: '',
 }
 
 function load() {
@@ -59,6 +63,15 @@ function load() {
 }
 
 export const prefs = reactive(load())
+
+// The language is the family's choice. Plumb's own, from before there was one, becomes it once;
+// choosing here chooses for the other apps, and a choice made in another tab applies here.
+adoptLanguage(prefs.language)
+prefs.language = savedLanguage() ?? ''
+watch(() => prefs.language, (choice) => saveLanguage(choice))
+onLanguageChanged((choice) => {
+  prefs.language = choice
+})
 
 watch(
   prefs,

@@ -60,6 +60,7 @@ import {
 import { tags as t } from '@lezer/highlight'
 import { highlightSelectionMatches, selectNextOccurrence, selectSelectionMatches } from '@codemirror/search'
 import { commentTokensFor } from './filetype.js'
+import { editorPhrases, t as tr } from './i18n.js'
 import { indentUnitString } from './indentation.js'
 import {
   joinLines,
@@ -276,13 +277,14 @@ export const theme = EditorView.theme({
   '&': { height: '100%', color: 'var(--fg)', backgroundColor: 'var(--bg)', fontSize: 'inherit' },
   '&.cm-focused': { outline: 'none' },
   '.cm-scroller': { fontFamily: 'var(--mono)', lineHeight: '1.6' },
-  '.cm-content': { padding: '12px 0', caretColor: 'var(--fg)' },
+  '.cm-content': { padding: '12px 0', caretColor: 'var(--accent)' },
   '.cm-line': { padding: '0 12px' },
   '.cm-gutters': { backgroundColor: 'var(--panel)', color: 'var(--muted)', borderRight: '1px solid var(--border)' },
   '.cm-lineNumbers .cm-gutterElement': { padding: '0 10px 0 12px', minWidth: '3ch' },
   '.cm-activeLine': { backgroundColor: 'color-mix(in srgb, var(--accent) 6%, transparent)' },
   '.cm-activeLineGutter': { backgroundColor: 'color-mix(in srgb, var(--accent) 12%, var(--panel))', color: 'var(--fg)' },
-  '.cm-cursor, .cm-dropCursor': { borderLeftColor: 'var(--fg)', borderLeftWidth: '2px' },
+  // The cursor in the accent blue: Plumb's mark is a text cursor.
+  '.cm-cursor, .cm-dropCursor': { borderLeftColor: 'var(--accent)', borderLeftWidth: '2px' },
   '&.cm-focused .cm-selectionBackground, .cm-selectionBackground, ::selection': {
     backgroundColor: 'color-mix(in srgb, var(--accent) 28%, transparent) !important',
   },
@@ -321,8 +323,8 @@ export const theme = EditorView.theme({
   '.cm-completionDetail': { color: 'var(--muted)', fontStyle: 'normal', marginLeft: '0.6em' },
   '.cm-completionMatchedText': { textDecoration: 'none', fontWeight: 'bold' },
   '.cm-findMatch': {
-    backgroundColor: 'color-mix(in srgb, #f5c400 40%, transparent)',
-    outline: '1px solid color-mix(in srgb, #c99a00 70%, transparent)',
+    backgroundColor: 'color-mix(in srgb, var(--notice-tint) 40%, transparent)',
+    outline: '1px solid color-mix(in srgb, var(--notice) 70%, transparent)',
     borderRadius: '2px',
   },
 })
@@ -432,7 +434,7 @@ export function textDiff(a, b) {
 function foldMarker(open) {
   const span = document.createElement('span')
   span.textContent = open ? '▾' : '▸'
-  span.title = open ? 'Fold' : 'Unfold'
+  span.title = open ? tr('editor.fold') : tr('editor.unfold')
   return span
 }
 
@@ -445,6 +447,7 @@ const listening = new Compartment() // the page's change listener
 const indenting = new Compartment()
 const helping = new Compartment() // see helpers()
 const keyboard = new Compartment() // another keyboard mode (Vim), or none
+const phrasing = new Compartment() // CodeMirror's own words, in the interface language
 
 const spellAttrs = (on) => EditorView.contentAttributes.of({ spellcheck: on ? 'true' : 'false' })
 
@@ -526,7 +529,8 @@ export function createEditor({ parent, text, name, wrap, spellcheck, indent, hel
         helping.of(helpers(help)),
         findMatchesField,
         findHighlighter,
-        EditorView.contentAttributes.of({ 'aria-label': 'Document text', autocapitalize: 'off' }),
+        EditorView.contentAttributes.of({ 'aria-label': tr('editor.documentText'), autocapitalize: 'off' }),
+        phrasing.of(EditorState.phrases.of(editorPhrases())),
         listening.of(listener),
         extra,
       ],
@@ -542,6 +546,7 @@ export function createEditor({ parent, text, name, wrap, spellcheck, indent, hel
         indenting.reconfigure(indentSettings(indent)),
         helping.reconfigure(helpers(help)),
         keyboard.reconfigure(keys ?? []),
+        phrasing.reconfigure(EditorState.phrases.of(editorPhrases())),
         setFindMatches.of([]),
       ],
     }).state

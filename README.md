@@ -9,9 +9,21 @@ or a folder, edit it, and save it back. There's no account and no server, it
 works offline, and your text never leaves your machine. Your file comes back
 exactly as it went in, apart from the changes you made.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/plumb-dark.png">
+  <img src="docs/screenshots/plumb-light.png" alt="Plumb with a folder open in the sidebar, a Markdown file beside its preview, and a second file with unsaved changes marked by a blue dot">
+</picture>
+
 **Works best in Chrome and Edge.** In Firefox and Safari you get drafts, and
 single files that Save downloads as a copy; Plumb tells you what's missing
 there.
+
+**Part of a family.** Plumb is one of four free apps that run on your device:
+[Unsent](https://bowo-prasetyo.github.io/unsent/) for files,
+[Unsaid](https://bowo-prasetyo.github.io/unsaid/) for what you type, and
+[Intact](https://bowo-prasetyo.github.io/intact/) for Word documents. A file can
+go from one to another in your browser, never through a server
+([how](docs/reference.md#plumbs-family)).
 
 ## Getting started
 
@@ -20,9 +32,12 @@ there.
 2. **Write**, with *New document*, or **open** your own files with
    *Open files…*, *Open folder…*, or by dropping files on the page.
 3. **Save** with Ctrl/Cmd+S. In Chrome and Edge it writes straight back to the
-   file, and asks first if the file changed on disk meanwhile.
+   file, and asks first if the file changed on disk meanwhile. In Firefox and
+   Safari it downloads a copy.
 4. **Find anything** with Ctrl/Cmd+P (documents and files) and
    Ctrl/Cmd+Shift+P (every command). Press F1 for all the shortcuts.
+
+Stuck? See [Troubleshooting](docs/reference.md#troubleshooting).
 
 ## Files and drafts
 
@@ -61,15 +76,24 @@ Everything, with all the details: **[the reference](docs/reference.md)**.
   closing mid-save. Other tabs stay in step.
 - **Nothing is overwritten without asking.** That covers a file changed on disk,
   an unsaved edit, and a file in a folder you close.
+- **Drafts live in this browser only.** They aren't synced, and clearing the
+  browser's data for the site, or closing a private window, deletes them.
+  *Export all* on the start page makes a backup
+  ([more](docs/reference.md#where-your-text-is-kept-and-what-can-remove-it)).
 
 ## More
 
-- [Reference](docs/reference.md): every feature, the shortcuts, and the limits
+- [Reference](docs/reference.md): every feature, the shortcuts, the limits, and
+  troubleshooting
 - [Changelog](CHANGELOG.md): what changed in each version
 - [Vision](VISION.md): what Plumb is for, its principles, and what's next
 - [Testing](TESTING.md): how Plumb is tested
+- [Brand](docs/brand.md): the name, the logo, the colours and what they mean, and how Plumb talks
+- [Translating](docs/translating.md): Plumb is in English, Indonesian and Japanese; adding a language. The language rules and shared words of Plumb's family: [i18n-family.md](docs/i18n-family.md), [i18n-glossary.md](docs/i18n-glossary.md)
 
 ## Develop
+
+You need [Node.js](https://nodejs.org/) 22, the version CI uses.
 
 ```bash
 npm install
@@ -98,3 +122,7 @@ with the list of built files, and only runs in production builds (not in
 `npm run dev`). Serve the folder over HTTPS (or `localhost`) for offline support
 and installing. Host it anywhere (GitHub Pages, Netlify, S3), or serve it
 locally with `npm run preview`.
+
+## License
+
+[MIT](LICENSE).

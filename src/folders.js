@@ -5,6 +5,8 @@
 // virtual folders. Labels can be filtered by and removed, but no new ones
 // are made (see docs/files-and-drafts.md, "Drafts"). For a file from an open
 // folder, `folder` is its place in that folder ("my-app/src").
+import { compareNatural } from './locale.js'
+import { t } from './i18n.js'
 
 // "  /Work//Clients/ " -> "Work/Clients"; "" for none.
 export function normalizeFolder(path = '') {
@@ -22,22 +24,26 @@ export function labelsOf(docs) {
   for (const d of docs) if (d.folder) counts.set(d.folder, (counts.get(d.folder) ?? 0) + 1)
   return [...counts]
     .map(([label, count]) => ({ label, count }))
-    .sort((a, b) => a.label.localeCompare(b.label, undefined, { sensitivity: 'base', numeric: true }))
+    .sort((a, b) => compareNatural(a.label, b.label))
 }
 
 // --- Sorting --------------------------------------------------------------
 
 export const SORTS = {
-  updated: { label: 'Last edited', compare: (a, b) => b.updatedAt - a.updatedAt },
+  updated: { get label() { return t('home.sorts.updated') }, compare: (a, b) => b.updatedAt - a.updatedAt },
   name: {
-    label: 'Name',
-    compare: (a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: 'base', numeric: true }),
+    get label() {
+      return t('home.sorts.name')
+    },
+    compare: (a, b) => compareNatural(a.name, b.name),
   },
   created: {
-    label: 'Date created',
+    get label() {
+      return t('home.sorts.created')
+    },
     compare: (a, b) => (b.createdAt ?? b.updatedAt) - (a.createdAt ?? a.updatedAt),
   },
-  size: { label: 'Size', compare: (a, b) => b.content.length - a.content.length },
+  size: { get label() { return t('home.sorts.size') }, compare: (a, b) => b.content.length - a.content.length },
 }
 
 // Pinned drafts first, then by the chosen order. Ties fall back to most

@@ -166,6 +166,24 @@ These are good features. They belong to other products. Each one would break a
 principle (private, calm, ready in a second) or start a race with full IDEs
 that Plumb can't win and doesn't need to.
 
+### The family
+
+Plumb is the eldest of four free apps by the same hands, which share the
+address `bowo-prasetyo.github.io`: [Unsent](https://github.com/bowo-prasetyo/unsent)
+for files, [Unsaid](https://github.com/bowo-prasetyo/unsaid) for what you type,
+[Intact](https://github.com/bowo-prasetyo/intact) for Word documents, and Plumb
+for text files. Intact is Plumb's sibling, the other editor with the same
+promise (your file comes back as it went in); Unsent and Unsaid are their
+cousins, toolboxes for quick tasks.
+
+The family meets only where the jobs meet, and only through the file itself: a
+file goes from one app to another in the browser, to a new tab, over a
+BroadcastChannel on the shared address (`src/family.js`), never through a
+server, and nothing is stored on the way. So it keeps every principle, and it
+isn't a plugin system or a sync service (both out of scope): Plumb links to the
+others, it doesn't grow their features. Plumb's colour is brass, which keeps it
+apart from the others' indigo, plum and teal ([brand](docs/brand.md)).
+
 ### Grey zone: decide case by case
 
 Checking JSON and YAML, `.editorconfig`, and the split editor are already built.
@@ -274,7 +292,7 @@ In order:
    Edge" in the README and the app's description.
 6. ~~**Rewrite the README** as a short user guide, and move the full feature list
    to a separate reference page~~ *(done: [docs/reference.md](docs/reference.md))*.
-7. ~~**Releases and a changelog**, starting at `0.2.0`~~ *(done: [CHANGELOG.md](CHANGELOG.md))*.
+7. **Releases and a changelog**, starting at `0.2.0` *(the changelog is [CHANGELOG.md](CHANGELOG.md); 0.2.0 is Plumb's first release)*.
 
 ## Open questions
 

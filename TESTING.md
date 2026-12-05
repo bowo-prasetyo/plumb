@@ -136,11 +136,18 @@ The scenarios follow the principles in [VISION.md](VISION.md#principles).
 | A one-time note says Save downloads a copy, naming the browser; once dismissed it stays away | `platform.spec.js`, `test/platform.test.js` |
 | Save downloads a faithful copy (name, line endings) and says where it went | `platform.spec.js` |
 
+### Accessibility
+
+`accessibility.spec.js` runs an automated scan (axe) in light and dark, and
+fails on any *serious* or *critical* finding. It covers the start page, the
+editor with its find bar, the quick switcher, the keyboard shortcuts,
+Settings and search. It doesn't replace trying Plumb with a screen reader:
+axe finds about a third of real problems.
+
 ### The editor screen
 
 Settings shows the version from `package.json`, with a link to the changelog.
 (`editor.spec.js`)
-
 
 Naming from the first line and renaming; find and replace all with a one-step
 undo; tabs keeping their own text and undo history; the quick switcher; the
@@ -168,6 +175,50 @@ back to the button), which fits on screen; *Bold* and *Italic* buttons format
 Markdown and keep the editor focused; the status bar folds its controls
 behind a details button. Ctrl/Cmd+Shift+E shows and hides the sidebar in
 Markdown too (`markdown.spec.js`).
+
+The translations, Indonesian and Japanese (`test/i18n.test.js`,
+`e2e/i18n.spec.js`): every translation has every English message, in exactly
+the plural forms its language uses (`Intl.PluralRules`); a browser set to the
+language gets Plumb in it from the first visit, with the language named in
+its own words in Settings; counts, numbers and new drafts' names read as that
+language; and on every screen no text matches an English message (a check
+shown to find English on the English start page).
+
+Translation (`test/i18n.test.js`, `e2e/i18n.spec.js`): messages fill in
+their parameters (numbers formatted for the locale), plural forms follow each
+language's rules (Russian's one/few/many), a message missing from a
+translation falls back to English, and a translation that fails to load leaves
+English; the browser's languages pick the best one there is; markup in a
+message becomes elements, and a parameter is never read as markup. The catalog
+check fails if the code asks for a message `en.json` lacks, if `en.json` has
+one nothing uses, if a plural message has no `other` form or its forms take
+different parameters, or if a translation has keys or placeholders English
+doesn't. In the browser, with the pseudo-language, every screen (the start
+page and the first visit, the editor with its preview, find and replace, go
+to line, history, split and indentation menu, the shortcuts, quick switcher,
+command palette and headings, Settings and Search) shows no text outside
+⟦…⟧ except names, keys and the user's own text; and Settings switches the
+language at once.
+
+The family's language rules (`test/familyLanguage.test.js`,
+`e2e/i18n.spec.js`; see `docs/i18n-family.md`): the address's `?lang=` comes
+first, for that page only and never saved, and is ignored when Plumb hasn't
+the language; then the family's choice under `family.language`, then the
+browser's languages (the same language in another region, or under its old
+code `in`), then English; a choice Plumb has no translation for shows English;
+choosing in Settings writes the family's key; Plumb's own earlier setting is
+adopted once and never over the family's choice; blocked storage leaves the
+browser to decide; and a choice made in another tab, by any of the four apps,
+applies at once.
+
+Text in any language (`test/stats.test.js`, `test/naming.test.js`,
+`test/fuzzy.test.js`, `test/locale.test.js`): words are counted in scripts
+written without spaces (Japanese, Thai); names are never cut through an emoji
+or an accent; the quick switcher matches composed and decomposed accents and
+highlights whole letters; numbers, dates, sizes and sorting follow the one
+locale in `src/locale.js` (by default the browser's, identical to a bare
+`toLocaleString()`); and command groups are ids, so renaming one on screen
+doesn't change the palette's order (`test/commands.test.js`).
 
 The folder sidebar (`folders.spec.js`): each folder's tree holds only tree
 items (the folder first, at level 1); arrow keys still move, expand and
@@ -203,7 +254,11 @@ was fixed: see `src/lineends.js`.)
   is hard to time reliably end to end.
 - **Large files and performance budgets** ("first keystroke in under a
   second"). A measured check belongs in a later round.
-- **Accessibility checks** (for example axe). Worth adding, outside this round.
+- **Toasts, confirmations and rarer dialogs in the pseudo-language.** The
+  screens test covers what's on screen; toasts, `confirm()` questions, *Save to
+  folder…*, closing a folder and the storage-failure banner are covered only
+  by the catalog check (each message they use exists), not looked at.
+- **Right-to-left languages.** The layout isn't mirrored yet.
 
 ## Writing a new test
 
