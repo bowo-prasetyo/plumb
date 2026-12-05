@@ -10,10 +10,11 @@ const PREFS = 'editor.prefs.v1'
 // The family's language, shared with Intact, Unsaid and Unsent (docs/i18n-family.md).
 const FAMILY_LANGUAGE = 'family.language'
 
-// Words that are rightly the same in every language: the brand, keys,
+// Words that are rightly the same in every language: the brand and its
+// family's apps (Settings names them), keys,
 // encodings and line endings, and the names of fonts and languages.
 const NAMES = new Set([
-  'Plumb', 'UTF', 'LE', 'BE', 'BOM', 'Windows', 'LF', 'CRLF', 'CR', 'Vim', 'Aa', 'ab', 'Ctrl', 'Shift', 'Alt', 'Esc', 'PageUp',
+  'Plumb', 'Unsent', 'Unsaid', 'Intact', 'UTF', 'LE', 'BE', 'BOM', 'Windows', 'LF', 'CRLF', 'CR', 'Vim', 'Aa', 'ab', 'Ctrl', 'Shift', 'Alt', 'Esc', 'PageUp',
   'PageDown', 'Enter', 'Tab', 'Space', 'Click', 'Drag', 'JetBrains', 'Mono', 'Fira', 'Code', 'Cascadia', 'SF', 'Menlo',
   'Consolas', 'Source', 'Pro', 'Courier', 'New',
   'AM', 'PM', // in dates formatted for the locale (the pseudo-language formats as English)
@@ -134,6 +135,8 @@ async function visitEveryScreen(page, check) {
 
   // Settings, and Search with results and replace.
   await page.goto('./#/settings')
+  // Settings loads on demand: wait for it, or the check sees an empty page.
+  await expect(page.locator('[data-testid="family"]')).toBeVisible()
   await check('settings')
   await page.goto('./#/search')
   await page.locator('.search-form input[type="search"]').fill('text')
