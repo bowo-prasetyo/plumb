@@ -33,8 +33,9 @@ true*.
 | [`public/favicon.svg`](../public/favicon.svg), `favicon.ico` | Browser tabs and the header: the line and bob only, drawn bolder, because the lines of text turn to noise at 16 px |
 | [`build/icons/icon-full-bleed.svg`](../build/icons/icon-full-bleed.svg) | Android (maskable) and Apple touch icons: a square tile, with the mark inside the central safe circle |
 | [`docs/logo.svg`](logo.svg) | The logo: the icon and the wordmark, for the README and anywhere Plumb is introduced |
+| [`docs/social-preview.svg`](social-preview.svg), `social-preview.png` | The repository's social preview (1280 × 640), shown when a link to it is shared: the white wordmark, the tagline, and an editor page whose cursor drops off the page as a plumb line, on the brass tile. Upload the PNG in the repository's *Settings → General → Social preview* |
 
-The PNGs and `favicon.ico` are drawn from the SVGs: change an SVG, then run
+The PNGs and `favicon.ico` are drawn from the SVGs (the social preview's text needs the Inter font installed): change an SVG, then run
 `npm run icons`. Never edit the bitmaps by hand.
 
 **The wordmark** is lower-case *plumb* in a single-weight geometric line with

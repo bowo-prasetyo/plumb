@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640">
+  <!--
+    Plumb's social preview: the card GitHub, chat apps and social sites show
+    when someone shares a link to the repository. docs/social-preview.png is
+    rendered from this file at 1280 × 640 by `npm run icons`.
+    To use it, upload the PNG in the repository's Settings → General →
+    Social preview.
+
+    The colours, the wordmark and the editor card come from the logo
+    (docs/logo.svg) and the app icon (public/icon.svg): the brass tile, white
+    text lines, and the cursor hanging true as a plumb line with a gold bob.
+    Text is set in Inter.
+  -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#846404"/>
+      <stop offset="1" stop-color="#463100"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.78" cy="0.42" r="0.55">
+      <stop offset="0" stop-color="#ffe7a8" stop-opacity=".14"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="18" stdDeviation="22" flood-color="#1e1500" flood-opacity=".5"/>
+    </filter>
+  </defs>
+
+  <rect width="1280" height="640" fill="url(#bg)"/>
+  <rect width="1280" height="640" fill="url(#glow)"/>
+
+  <!-- Wordmark, from docs/logo.svg, in white: its "l" is the plumb line. -->
+  <g transform="translate(96 92) scale(.62)" fill="none" stroke="#fff" stroke-width="24" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M30 100v160"/>
+    <circle cx="80" cy="150" r="50"/>
+    <path d="M178 40v92"/>
+    <path d="M178 132c17 0 25 10 25 22 0 13-12 24-25 46-13-22-25-33-25-46 0-12 8-22 25-22z" fill="#f5c04a" stroke="none"/>
+    <path d="M178 132c17 0 25 10 25 22 0 13-12 24-25 46z" fill="#dd9d2c" stroke="none"/>
+    <path d="M234 100v50a50 50 0 0 0 100 0M334 100v100"/>
+    <path d="M378 200V100M378 135a35 35 0 0 1 70 0v65M448 135a35 35 0 0 1 70 0v65"/>
+    <path d="M562 40v160"/>
+    <circle cx="612" cy="150" r="50"/>
+  </g>
+
+  <!-- What it is -->
+  <g font-family="Inter, 'Inter Display', 'Helvetica Neue', Arial, sans-serif" fill="#fff">
+    <text x="96" y="340" font-size="40" font-weight="700" letter-spacing="-0.5">The private, zero-install editor</text>
+    <text x="96" y="392" font-size="40" font-weight="700" letter-spacing="-0.5">for the text files on your own computer.</text>
+
+    <!-- Promises, as brass-dotted tags -->
+    <g font-size="25" font-weight="500" fill="#f6ead0">
+      <circle cx="104" cy="461" r="6" fill="#f5c04a"/>
+      <text x="122" y="470">No account</text>
+      <circle cx="285" cy="461" r="6" fill="#f5c04a"/>
+      <text x="303" y="470">No server</text>
+      <circle cx="445" cy="461" r="6" fill="#f5c04a"/>
+      <text x="463" y="470">Works offline</text>
+    </g>
+
+    <text x="96" y="552" font-size="24" font-weight="600" fill="#fff" fill-opacity=".72">bowo-prasetyo.github.io/plumb</text>
+  </g>
+
+  <!-- An editor page whose cursor hangs as a plumb line, from public/icon.svg -->
+  <g transform="translate(904 104)">
+    <rect width="280" height="300" rx="28" fill="#fff" filter="url(#shadow)"/>
+    <!-- tab -->
+    <rect x="28" y="28" width="112" height="26" rx="13" fill="#7e5e00" opacity=".14"/>
+    <circle cx="46" cy="41" r="6" fill="#7e5e00"/>
+    <rect x="60" y="36" width="66" height="10" rx="5" fill="#7e5e00" opacity=".55"/>
+    <!-- text lines -->
+    <g fill="#1b2330">
+      <rect x="28" y="86" width="180" height="16" rx="8" opacity=".85"/>
+      <rect x="28" y="124" width="224" height="12" rx="6" opacity=".22"/>
+      <rect x="28" y="154" width="200" height="12" rx="6" opacity=".22"/>
+      <rect x="28" y="184" width="104" height="12" rx="6" opacity=".22"/>
+      <rect x="28" y="228" width="140" height="12" rx="6" opacity=".22"/>
+    </g>
+    <!-- the cursor, at the end of the last line, dropping out of the page as a plumb line (white, as in the icon, once it is on the tile) -->
+    <rect x="178" y="292" width="8" height="86" rx="4" fill="#fff"/>
+    <rect x="178" y="220" width="8" height="80" rx="4" fill="#7e5e00"/>
+  </g>
+  <g transform="translate(1086 474) scale(.75)">
+    <rect x="-17" y="0" width="34" height="18" rx="6" fill="#c98a1e"/>
+    <path d="M0 14c40 0 58 22 58 50 0 31-28 57-58 104-30-47-58-73-58-104 0-28 18-50 58-50z" fill="#f5c04a"/>
+    <path d="M0 14c40 0 58 22 58 50 0 31-28 57-58 104z" fill="#dd9d2c"/>
+  </g>
+</svg>

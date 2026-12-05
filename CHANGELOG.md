@@ -31,6 +31,10 @@ Unsaid for what you type, Intact for Word documents, and Plumb for text files.
   without changing the choice. The language chosen before is kept. The rules
   the four apps share, and their shared words, are in `docs/i18n-family.md`
   and `docs/i18n-glossary.md`.
+- **A social preview image** (`docs/social-preview.png`, 1280 × 640), the card
+  shown when someone shares a link to the repository: the wordmark, the
+  tagline, and an editor page whose cursor hangs as a plumb line, on the brass
+  tile. `npm run icons` draws it from `docs/social-preview.svg`.
 
 ## [0.2.0] – 2026-11-14
 

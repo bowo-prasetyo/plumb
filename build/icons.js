@@ -5,6 +5,7 @@
 //   public/icon.svg                  -> icons/icon-192.png, icons/icon-512.png
 //   build/icons/icon-full-bleed.svg  -> icons/maskable-512.png, icons/apple-touch-icon.png
 //   public/favicon.svg               -> favicon.ico (16, 32 and 48 px)
+//   docs/social-preview.svg          -> docs/social-preview.png (1280 x 640; uses the Inter font)
 import { readFileSync, writeFileSync } from 'node:fs'
 import { chromium } from '@playwright/test'
 
@@ -52,6 +53,12 @@ async function main() {
   const pngs = []
   for (const size of sizes) pngs.push({ size, png: await render('public/favicon.svg', size) })
   write('public/favicon.ico', icoFromPngs(pngs))
+
+  // Put in the page rather than an <img>, so its text can use installed fonts.
+  await page.setViewportSize({ width: 1280, height: 640 })
+  await page.setContent(`<style>html,body{margin:0}svg{display:block}</style>${read('docs/social-preview.svg')}`)
+  await page.evaluate(() => document.fonts.ready)
+  write('docs/social-preview.png', await page.screenshot({ clip: { x: 0, y: 0, width: 1280, height: 640 } }))
   await browser.close()
 }
 
