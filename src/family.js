@@ -24,6 +24,11 @@ const APPS = {
 
 export const appName = (app) => APPS[app].name
 
+// Instruments, the page that lists all of Bowo Prasetyo's apps, this family and the others. Settings
+// links to it below the family. Always the real address, wherever Plumb is hosted; plain, with no
+// tracking or language parameters (the page is in English only).
+export const INSTRUMENTS_URL = 'https://bowo-prasetyo.github.io/projects/'
+
 /** A page of a family app, by its path under the app ('' for its home). */
 export const familyUrl = (app, page = '') => `${FAMILY_ORIGIN}${APPS[app].path}${page}`
 

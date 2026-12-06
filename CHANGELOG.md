@@ -10,6 +10,11 @@ minor version (0.x) can change how things work.
 device and share the address `bowo-prasetyo.github.io`: Unsent for files,
 Unsaid for what you type, Intact for Word documents, and Plumb for text files.
 
+- **Settings links to Instruments,** the page that lists all of Bowo
+  Prasetyo's apps, this family and the others: "Instruments, all apps by Bowo
+  Prasetyo", below the family, with a small dial (Instruments' mark) in the
+  text colour, in English, Indonesian and Japanese. A plain link, with no
+  tracking or language parameters.
 - **Brass is Plumb's colour.** The tile, links, focus, the current item and
   primary buttons are brass; the blue Plumb used before sat too close to
   Unsent's indigo. "Notice this, nothing is lost" (the ● for unsaved changes,
