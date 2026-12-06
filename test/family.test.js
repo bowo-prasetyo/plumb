@@ -3,7 +3,7 @@
 // once on the receiving app's BroadcastChannel.
 import { test, afterEach } from 'node:test'
 import assert from 'node:assert/strict'
-import { FAMILY_ORIGIN, appFor, canHandOff, familyUrl, forUnsent, handOff, receiveFile, unsaidPageFor } from '../src/family.js'
+import { FAMILY_ORIGIN, INSTRUMENTS_URL, appFor, canHandOff, familyUrl, forUnsent, handOff, receiveFile, unsaidPageFor } from '../src/family.js'
 
 const saved = {}
 function onPage(href, { blockTabs = false } = {}) {
@@ -79,4 +79,8 @@ test('Plumb receives a file handed to it, with its name, or null when none comes
   assert.equal(await file.text(), '# Notes')
   assert.equal(await receiveFile('token-nobody-sends', 200), null)
   sender.close()
+})
+
+test('Instruments, the page of all the apps, is linked at its real address with no parameters', () => {
+  assert.equal(INSTRUMENTS_URL, 'https://bowo-prasetyo.github.io/projects/')
 })

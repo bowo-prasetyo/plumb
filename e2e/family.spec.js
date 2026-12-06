@@ -95,6 +95,13 @@ test('Settings names the family', async ({ page }) => {
   await expect(family.getByRole('link', { name: 'Intact' })).toHaveAttribute('href', 'http://localhost:4173/intact/')
 })
 
+test('Settings links to Instruments, the page of all the apps', async ({ page }) => {
+  await page.goto('./#/settings')
+  const link = page.getByTestId('instruments').getByRole('link', { name: 'Instruments, all apps by Bowo Prasetyo' })
+  await expect(link).toHaveAttribute('href', 'https://bowo-prasetyo.github.io/projects/')
+  await expect(link.locator('svg')).toHaveAttribute('aria-hidden', 'true')
+})
+
 test('the start page says clearing the shared site’s data removes drafts, unsaved edits and history', async ({ page }) => {
   await page.goto('./')
   await expect(page.getByTestId('shared-site-note')).toContainText('Plumb shares its web address with Unsent, Unsaid and Intact')
