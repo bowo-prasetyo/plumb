@@ -3,7 +3,7 @@
 // once on the receiving app's BroadcastChannel.
 import { test, afterEach } from 'node:test'
 import assert from 'node:assert/strict'
-import { FAMILY_ORIGIN, INSTRUMENTS_URL, appFor, canHandOff, familyUrl, forUnsent, handOff, receiveFile, unsaidPageFor } from '../src/family.js'
+import { FAMILY_ORIGIN, INSTRUMENTS_URL, appFor, instrumentsUrl, canHandOff, familyUrl, forUnsent, handOff, receiveFile, unsaidPageFor } from '../src/family.js'
 
 const saved = {}
 function onPage(href, { blockTabs = false } = {}) {
@@ -83,4 +83,12 @@ test('Plumb receives a file handed to it, with its name, or null when none comes
 
 test('Instruments, the page of all the apps, is linked at its real address with no parameters', () => {
   assert.equal(INSTRUMENTS_URL, 'https://bowo-prasetyo.github.io/projects/')
+})
+
+test('Instruments opens in the interface’s language: its Indonesian and Japanese pages, else the English one', () => {
+  assert.equal(instrumentsUrl('en'), 'https://bowo-prasetyo.github.io/projects/')
+  assert.equal(instrumentsUrl('id'), 'https://bowo-prasetyo.github.io/projects/id/')
+  assert.equal(instrumentsUrl('ja'), 'https://bowo-prasetyo.github.io/projects/ja/')
+  assert.equal(instrumentsUrl('en-XA'), 'https://bowo-prasetyo.github.io/projects/')
+  assert.equal(instrumentsUrl('toString'), 'https://bowo-prasetyo.github.io/projects/')
 })

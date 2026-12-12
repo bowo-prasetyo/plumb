@@ -22,7 +22,9 @@ Unsaid for what you type, Intact for Word documents, and Plumb for text files.
   Prasetyo's apps, this family and the others: "Instruments, all apps by Bowo
   Prasetyo", below the family, with a small dial (Instruments' mark) in the
   text colour, in English, Indonesian and Japanese. A plain link, with no
-  tracking or language parameters.
+  tracking or query parameters, to Instruments in Plumb's language: its
+  Indonesian page (`/projects/id/`) in Indonesian, its Japanese page
+  (`/projects/ja/`) in Japanese, and the English page otherwise.
 - **Brass is Plumb's colour.** The tile, links, focus, the current item and
   primary buttons are brass; the blue Plumb used before sat too close to
   Unsent's indigo. "Notice this, nothing is lost" (the ● for unsaved changes,

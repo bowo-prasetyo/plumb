@@ -102,6 +102,20 @@ test('Settings links to Instruments, the page of all the apps', async ({ page })
   await expect(link.locator('svg')).toHaveAttribute('aria-hidden', 'true')
 })
 
+test('the link to Instruments opens its page in the interface’s language', async ({ page }) => {
+  const instruments = page.getByTestId('instruments').getByRole('link')
+  for (const [folder, href] of [['', 'https://bowo-prasetyo.github.io/projects/'], ['id/', 'https://bowo-prasetyo.github.io/projects/id/'], ['ja/', 'https://bowo-prasetyo.github.io/projects/ja/']]) {
+    await page.goto(`./${folder}#/settings`)
+    await expect(instruments, folder || 'English').toHaveAttribute('href', href)
+  }
+  // Choosing another language in Settings changes it at once.
+  await page.locator('.settings-page select').first().selectOption('id')
+  await expect(instruments).toHaveAttribute('href', 'https://bowo-prasetyo.github.io/projects/id/')
+  // The pseudo-language is English underneath: the English page.
+  await page.goto('./?lang=en-XA#/settings')
+  await expect(instruments).toHaveAttribute('href', 'https://bowo-prasetyo.github.io/projects/')
+})
+
 test('the start page says clearing the shared site’s data removes drafts, unsaved edits and history', async ({ page }) => {
   await page.goto('./')
   await expect(page.getByTestId('shared-site-note')).toContainText('Plumb shares its web address with Unsent, Unsaid and Intact')

@@ -1,12 +1,12 @@
 <script setup>
-import { INSTRUMENTS_URL, familyUrl } from '../family'
+import { familyUrl, instrumentsUrl } from '../family'
 // The version, from package.json (see vite.config.js).
 const version = typeof __APP_VERSION__ === 'string' ? __APP_VERSION__ : 'dev'
 import { computed } from 'vue'
 import { prefs, FONT_SIZES } from '../prefs'
 import { FONTS, THEMES, fontName } from '../appearance'
 import { SIZES } from '../indentation'
-import { PSEUDO, bestLanguage, folder, languageName, languages, moveToLanguage, t } from '../i18n'
+import { PSEUDO, bestLanguage, folder, language, languageName, languages, moveToLanguage, t } from '../i18n'
 import T from '../components/T'
 
 // The languages to choose from; the pseudo-language (for testing
@@ -136,7 +136,7 @@ const sample = 'function hello(name) {\n\treturn `Hello, ${name}!` // 0O1lI|\n}'
       <a :href="familyUrl('intact')">Intact</a> {{ t('settings.familyIntact') }}
     </p>
     <p class="hint instruments" data-testid="instruments">
-      <a :href="INSTRUMENTS_URL"><svg class="instruments-mark" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2" /><path d="M12 12 17 6.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" /><circle cx="12" cy="12" r="2" fill="currentColor" /></svg>{{ t('settings.instruments', { name: 'Instruments' }) }}</a>
+      <a :href="instrumentsUrl(language())"><svg class="instruments-mark" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2" /><path d="M12 12 17 6.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" /><circle cx="12" cy="12" r="2" fill="currentColor" /></svg>{{ t('settings.instruments', { name: 'Instruments' }) }}</a>
     </p>
     <p class="hint app-version">
       {{ t('settings.version', { version }) }} ·
