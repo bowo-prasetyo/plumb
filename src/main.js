@@ -6,7 +6,7 @@ import './appearance'
 import { ready } from './store'
 import { migrate } from './migrate'
 import { prefs } from './prefs'
-import { registerCatalogs, useLanguage } from './i18n'
+import { folder, registerCatalogs, useLanguage } from './i18n'
 import { watch } from 'vue'
 
 // Translations other than English (built in) load when chosen.
@@ -24,5 +24,6 @@ registerCatalogs(
 Promise.all([ready, useLanguage(prefs.language)]).then(() => {
   migrate()
   createApp(App).use(router).mount('#app')
-  watch(() => prefs.language, (choice) => useLanguage(choice))
+  // The family's choice, or the page's language folder when the language menu moves it.
+  watch([() => prefs.language, folder], ([choice]) => useLanguage(choice))
 })

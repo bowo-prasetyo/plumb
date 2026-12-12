@@ -6,6 +6,7 @@
 import { createHash } from 'node:crypto'
 import { readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs'
 import { join, relative, resolve } from 'node:path'
+import { PAGE_LANGUAGES } from '../src/pageLanguages.js'
 
 function listFiles(dir, base = dir) {
   return readdirSync(dir).flatMap((name) => {
@@ -21,6 +22,7 @@ export function serviceWorkerSource(files, indexHtml, template) {
   return template
     .replace('__VERSION__', JSON.stringify(hash.digest('hex').slice(0, 12)))
     .replace('__FILES__', JSON.stringify(files, null, 1))
+    .replace('__PAGE_LANGUAGES__', JSON.stringify(PAGE_LANGUAGES))
 }
 
 export default function pwa() {

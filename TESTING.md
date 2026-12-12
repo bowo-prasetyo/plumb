@@ -211,6 +211,19 @@ adopted once and never over the family's choice; blocked storage leaves the
 browser to decide; and a choice made in another tab, by any of the four apps,
 applies at once.
 
+The page in each language, for search engines (`test/pageLanguages.test.js`,
+`e2e/language-pages.spec.js`; see `src/pageLanguages.js` and
+`docs/i18n-family.md` §7): there is a copy of the page for every translation,
+at `/id/` and `/ja/`, with its language, title and description in it before
+any script runs and the app's files one folder up; a copy is `noindex`, with no
+canonical or `hreflang` links and no place in the sitemap, until its language
+is in `INDEXED_LANGUAGES`, and then every copy names itself and all the others,
+English as the default; a build without `SITE_URL` names no address. In the
+browser, a copy's folder decides the language over the family's choice
+(`?lang=` still comes first); choosing a language in Settings moves to that
+language's copy, keeps the route and saves the choice, and a reload stays in
+it; and offline, the service worker opens each copy in its language.
+
 Text in any language (`test/stats.test.js`, `test/naming.test.js`,
 `test/fuzzy.test.js`, `test/locale.test.js`): words are counted in scripts
 written without spaces (Japanese, Thai); names are never cut through an emoji

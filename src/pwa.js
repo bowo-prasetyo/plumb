@@ -2,6 +2,7 @@
 // only), offers installing the app where the browser allows it, and tells
 // the page when a new version is ready.
 import { reactive } from 'vue'
+import { appRoot } from './pageLanguages.js'
 
 export const pwa = reactive({
   canInstall: false, // the browser offered to install (Chrome, Edge)
@@ -29,7 +30,9 @@ export function initPwa({ onUpdate } = {}) {
 
   if (!import.meta.env.PROD || !('serviceWorker' in navigator)) return
   navigator.serviceWorker
-    .register('./sw.js')
+    // Beside the English page, also from a language's copy of it (/plumb/ja/): one service worker
+    // looks after them all.
+    .register(appRoot(location.pathname) + 'sw.js')
     .then((reg) => {
       const found = (worker) => {
         if (!worker) return

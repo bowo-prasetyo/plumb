@@ -184,6 +184,12 @@ isn't a plugin system or a sync service (both out of scope): Plumb links to the
 others, it doesn't grow their features. Plumb's colour is brass, which keeps it
 apart from the others' indigo, plum and teal ([brand](docs/brand.md)).
 
+The family speaks one language at a time, chosen once for all four
+([language rules](docs/i18n-family.md)). Plumb is an editor, not pages people
+search for, so only its one page has a copy in each language (`/plumb/ja/`),
+for a reader who searches in that language; the editor in it is the same. A
+copy is kept from search engines until a speaker has reviewed it.
+
 ### Grey zone: decide case by case
 
 Checking JSON and YAML, `.editorconfig`, and the split editor are already built.

@@ -21,9 +21,11 @@ import { ref } from 'vue'
 import en from './locales/en.json' with { type: 'json' }
 import { formatNumber, setLocale } from './locale.js'
 import { LANGUAGE_NAMES, PSEUDO, SOURCE, bestLanguage as familyBest, resolveLanguage } from './familyLanguage.js'
+import { PAGE_DESCRIPTION, PAGE_TITLE, languageCopyPath, pageLanguage } from './pageLanguages.js'
 
 // The language is chosen by the family's rules (docs/i18n-family.md), shared with Intact,
-// Unsaid and Unsent: the page's ?lang=, else the family's choice, else the browser's.
+// Unsaid and Unsent: the page's ?lang=, else its language folder (/plumb/ja/: §7), else the
+// family's choice, else the browser's.
 export { PSEUDO, SOURCE }
 
 const catalogs = { [SOURCE]: en }
@@ -169,18 +171,38 @@ async function load(lang) {
   return catalogs[lang] ?? en
 }
 
+// The page's language folder ('ja' for /plumb/ja/, '' for the English page: src/pageLanguages.js),
+// reactive. It decides the language over the family's choice, as an address does (§2.1, §7.5).
+export const folder = ref(globalThis.location ? pageLanguage(location.pathname) : '')
+
+// The language menu's choice moves the page to its copy in that language (§7.5): its folder, or
+// the English page for English, a language without a copy and the browser's. Only the address
+// changes (the #route, the open documents and unsaved edits stay); the caller saves the choice.
+export function moveToLanguage(choice) {
+  if (!globalThis.location) return
+  const lang = resolveLanguage(choice, languages(), { search: '' })
+  const path = languageCopyPath(location.pathname, lang)
+  if (path !== location.pathname) history.replaceState(history.state, '', path + location.search + location.hash)
+  folder.value = pageLanguage(location.pathname)
+}
+
 // Use `choice` ('' means the browser's languages) for the interface, unless
-// the page's address asks for another (?lang=ja), and the matching locale for
+// the page's address asks for another (?lang=ja, or its language folder), and the matching locale for
 // numbers and dates: the browser's own when it's the same language (so British
 // English keeps British dates), else the language's.
 export async function useLanguage(choice = '', browser = globalThis.navigator?.languages ?? [], search) {
-  let lang = resolveLanguage(choice, languages(), { browser, search })
+  let lang = resolveLanguage(folder.value || choice, languages(), { browser, search })
   if ((await load(lang)) === en) lang = SOURCE
   current.value = lang
   const runtime = new Intl.DateTimeFormat().resolvedOptions().locale
   const formatLang = lang === PSEUDO ? SOURCE : lang
   setLocale(base(runtime) === base(formatLang) ? runtime : formatLang)
-  if (globalThis.document) document.documentElement.lang = lang
+  if (globalThis.document) {
+    document.documentElement.lang = lang
+    // The page's title and description, as its copy in this language has them (build/languagePages.js).
+    document.title = t(PAGE_TITLE)
+    document.querySelector('meta[name="description"]')?.setAttribute('content', t(PAGE_DESCRIPTION))
+  }
   return lang
 }
 

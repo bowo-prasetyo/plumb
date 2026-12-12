@@ -96,6 +96,14 @@ macOS):
 Nothing else needs changing: the build finds the new file, and only people who
 use that language download it (the app keeps it for offline use).
 
+The page also gets a copy in the language's folder (`/plumb/de/`), with its
+title and description (`page.title`, `page.description`) in it before any
+script runs, for search engines (`docs/i18n-family.md` §7). Add the language to
+`PAGE_LANGUAGES` in `src/pageLanguages.js` (a test reminds you). The copy is
+kept from search engines until a speaker has reviewed the title and
+description and checked the words people search for in the language; then add
+it to `INDEXED_LANGUAGES` too.
+
 The file is in the **i18next JSON v4** format, which translation tools such as
 Weblate, Crowdin and Lokalise read and write directly.
 

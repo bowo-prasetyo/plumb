@@ -2,9 +2,19 @@
 // (see build/pwa.js), which fills in the version and the list of files.
 const VERSION = __VERSION__
 const FILES = __FILES__ // every built file, relative to this script
+// The languages with a copy of the page in their folder (id/index.html: src/pageLanguages.js).
+const PAGE_LANGUAGES = __PAGE_LANGUAGES__
 const CACHE = `editor-${VERSION}`
 const scope = self.registration.scope
 const INDEX = new URL('index.html', scope).href
+
+// The page to open for an address: the copy in its language's folder (/plumb/ja/), else the
+// English page. The language's folder decides the interface's language (docs/i18n-family.md §7.5).
+function pageFor(url) {
+  const path = url.pathname.slice(new URL(scope).pathname.length)
+  const folder = /^([^/]+)\/(?:index\.html)?$/.exec(path)?.[1]
+  return folder && PAGE_LANGUAGES.includes(folder) ? new URL(`${folder}/index.html`, scope).href : INDEX
+}
 
 // Install: download the whole app, so it works offline from now on.
 self.addEventListener('install', (event) => {
@@ -28,15 +38,16 @@ self.addEventListener('message', (event) => {
   if (event.data === 'skipWaiting') self.skipWaiting()
 })
 
-// Pages come from the cache (the app is a single page; routes are in the
-// #hash), files too; anything else of ours is fetched and cached on the way.
+// Pages come from the cache (the app is a single page, with a copy in each
+// language's folder; routes are in the #hash), files too; anything else of
+// ours is fetched and cached on the way.
 self.addEventListener('fetch', (event) => {
   const req = event.request
   if (req.method !== 'GET') return
   const url = new URL(req.url)
   if (url.origin !== self.location.origin) return
   if (req.mode === 'navigate') {
-    event.respondWith(caches.match(INDEX, { ignoreVary: true }).then((hit) => hit ?? fetch(req)))
+    event.respondWith(caches.match(pageFor(url), { ignoreVary: true }).then((hit) => hit ?? fetch(req)))
     return
   }
   event.respondWith(

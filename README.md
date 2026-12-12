@@ -65,6 +65,8 @@ Stuck? See [Troubleshooting](docs/reference.md#troubleshooting).
 - **Follow changes** made to your files by other programs, without ever losing
   unsaved text.
 - **Go back in time** with version history, the Trash, and backups.
+- **In English, Indonesian and Japanese,** each with its own address
+  (`/plumb/id/`, `/plumb/ja/`), so a link opens Plumb in its language.
 
 Everything, with all the details: **[the reference](docs/reference.md)**.
 
