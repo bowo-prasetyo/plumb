@@ -26,8 +26,13 @@ export const appName = (app) => APPS[app].name
 
 // Instruments, the page that lists all of Bowo Prasetyo's apps, this family and the others. Settings
 // links to it below the family. Always the real address, wherever Plumb is hosted; plain, with no
-// tracking or language parameters (the page is in English only).
+// tracking or query parameters. It has a copy in Indonesian and in Japanese, in a folder of its own:
+// the link opens the one in the interface's language, and the English page for any other.
 export const INSTRUMENTS_URL = 'https://bowo-prasetyo.github.io/projects/'
+const INSTRUMENTS_FOLDER = { id: 'id/', ja: 'ja/' }
+
+/** Instruments' page in a language ('en', 'id', 'ja', 'en-XA'): its own copy, else the English one. */
+export const instrumentsUrl = (lang) => INSTRUMENTS_URL + (Object.hasOwn(INSTRUMENTS_FOLDER, lang) ? INSTRUMENTS_FOLDER[lang] : '')
 
 /** A page of a family app, by its path under the app ('' for its home). */
 export const familyUrl = (app, page = '') => `${FAMILY_ORIGIN}${APPS[app].path}${page}`
