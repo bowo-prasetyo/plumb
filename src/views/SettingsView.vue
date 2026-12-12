@@ -6,7 +6,7 @@ import { computed } from 'vue'
 import { prefs, FONT_SIZES } from '../prefs'
 import { FONTS, THEMES, fontName } from '../appearance'
 import { SIZES } from '../indentation'
-import { PSEUDO, bestLanguage, languageName, languages, t } from '../i18n'
+import { PSEUDO, bestLanguage, folder, languageName, languages, moveToLanguage, t } from '../i18n'
 import T from '../components/T'
 
 // The languages to choose from; the pseudo-language (for testing
@@ -16,6 +16,15 @@ const languageChoices = computed(() => {
   return import.meta.env.DEV || prefs.language === PSEUDO ? [...list, PSEUDO] : list
 })
 const browserLanguage = computed(() => languageName(bestLanguage(navigator.languages ?? [])))
+// On a language's copy of the page (/plumb/ja/), its language is the one in use; choosing another
+// moves to that language's copy, and is saved for the family as always (docs/i18n-family.md §7.5).
+const languageChoice = computed({
+  get: () => folder.value || prefs.language,
+  set: (v) => {
+    moveToLanguage(v)
+    prefs.language = v
+  },
+})
 
 // Settings for this browser. Changes apply at once and are kept here.
 const fontChoice = computed({
@@ -44,7 +53,7 @@ const sample = 'function hello(name) {\n\treturn `Hello, ${name}!` // 0O1lI|\n}'
       <legend>{{ t('settings.appearance') }}</legend>
       <label class="setting">
         <span>{{ t('settings.language') }}</span>
-        <select v-model="prefs.language">
+        <select v-model="languageChoice">
           <option value="">{{ t('settings.languageAuto', { language: browserLanguage }) }}</option>
           <option v-for="l in languageChoices" :key="l" :value="l" :lang="l">{{ languageName(l) }}</option>
         </select>

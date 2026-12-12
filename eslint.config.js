@@ -27,6 +27,6 @@ export default [
   {
     // The service worker template runs in a worker, with build-time placeholders.
     files: ['build/sw-template.js'],
-    languageOptions: { globals: { ...globals.serviceworker, __VERSION__: 'readonly', __FILES__: 'readonly' } },
+    languageOptions: { globals: { ...globals.serviceworker, __VERSION__: 'readonly', __FILES__: 'readonly', __PAGE_LANGUAGES__: 'readonly' } },
   },
 ]

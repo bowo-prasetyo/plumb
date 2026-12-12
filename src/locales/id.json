@@ -701,5 +701,9 @@
     "openIn": "Buka di {{app}}",
     "blocked": "Peramban Anda memblokir tab baru. Izinkan pop-up untuk situs ini, atau buka berkas itu di {{app}} sendiri.",
     "notArrived": "Berkas tidak dapat dibawa dari aplikasi lain (tabnya mungkin sudah ditutup). Buka berkas itu di sini saja."
+  },
+  "page": {
+    "title": "Plumb — editor teks dan kode yang privat",
+    "description": "Plumb: editor teks dan kode yang privat, yang berjalan di peramban Anda dan berfungsi tanpa internet. Paling baik di Chrome dan Edge."
   }
 }
