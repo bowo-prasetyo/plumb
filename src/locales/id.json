@@ -414,9 +414,9 @@
       "title": "Selamat datang di Plumb",
       "files": "<strong>Berkas tetap ada di disk Anda.</strong> Buka berkas atau folder, sunting, lalu Simpan ({{key}}) menuliskannya kembali. Sampai saat itu, suntingan Anda disimpan di peramban ini.",
       "filesDownload": "<strong>Berkas tetap ada di disk Anda.</strong> Buka berkas atau folder, sunting, lalu Simpan ({{key}}) menuliskannya kembali sebagai unduhan. Sampai saat itu, suntingan Anda disimpan di peramban ini.",
-      "drafts": "<strong>Draf tinggal di peramban ini.</strong> <em>Dokumen baru</em> memulai satu draf: catatan, teks tempelan, apa saja yang belum menjadi berkas. Draf tersimpan selagi Anda mengetik.",
+      "drafts": "<strong>Draf disimpan di peramban ini.</strong> <em>Dokumen baru</em> memulai satu draf: catatan, teks tempelan, apa saja yang belum menjadi berkas. Draf tersimpan selagi Anda mengetik.",
       "private": "<strong>Tidak ada yang keluar dari komputer Anda.</strong> Tanpa akun, tanpa server; tetap berfungsi tanpa internet.",
-      "hint": "Jatuhkan berkas di mana saja pada halaman ini untuk membukanya. Tekan {{key}} untuk mencari apa saja, F1 untuk semua pintasan."
+      "hint": "Letakkan berkas di mana saja pada halaman ini untuk membukanya. Tekan {{key}} untuk mencari apa saja, F1 untuk semua pintasan."
     },
     "noDrafts": "Belum ada draf. Buat satu, buka berkas, atau jatuhkan berkas di mana saja pada halaman ini.",
     "noMatch": "Tidak ada draf yang cocok dengan “{{query}}”.",
