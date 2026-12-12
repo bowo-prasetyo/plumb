@@ -19,13 +19,15 @@ async function settingsIn(page, lang) {
 }
 const languageMenu = (page) => page.locator('.settings-page select').first()
 
-test('each copy is in its language before any script runs, and kept from search engines until reviewed', async ({ request }) => {
+test('each copy is in its language before any script runs, and before search engines once reviewed', async ({ request }) => {
   for (const lang of ['id', 'ja']) {
     const html = await (await request.get(`./${lang}/`)).text()
     expect(html).toContain(`<html lang="${lang}">`)
     expect(html).toContain(`<title>${WORDS[lang].page.title}</title>`)
     expect(html).toContain(`<meta name="description" content="${WORDS[lang].page.description}" />`)
-    expect(html).toContain('<meta name="robots" content="noindex" />')
+    // Reviewed (INDEXED_LANGUAGES): put before search engines, naming the other languages.
+    expect(html).not.toContain('noindex')
+    expect(html).toContain('<meta property="og:locale:alternate" content="en_US" />')
   }
   const english = await (await request.get('./')).text()
   expect(english).toContain(`<title>${WORDS.en.page.title}</title>`)

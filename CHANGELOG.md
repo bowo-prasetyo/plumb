@@ -15,9 +15,9 @@ Unsaid for what you type, Intact for Word documents, and Plumb for text files.
   language, so a link or a search result opens Plumb in it, whatever language
   was chosen before. Choosing a language in Settings moves to its address,
   keeping what's open; both open offline. The English title now says what
-  Plumb is: "Plumb — private text and code editor". The Indonesian and
-  Japanese addresses are kept from search engines until a speaker has reviewed
-  them; the deployed site gets a sitemap.
+  Plumb is: "Plumb — private text and code editor". Both have been reviewed
+  by a speaker and are listed for search engines: each address names the
+  others, and the deployed site's sitemap lists all three.
 - **Settings links to Instruments,** the page that lists all of Bowo
   Prasetyo's apps, this family and the others: "Instruments, all apps by Bowo
   Prasetyo", below the family, with a small dial (Instruments' mark) in the
